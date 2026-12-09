@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backstube Hollerbusch</title>
+<meta name="claude:search" content="Beispiel-Website für eine fiktive Bäckerei: Navigation, illustriertes Schaufenster, Sortiment mit Preisen, Öffnungszeiten mit Live-Status, Vorbestell-Formular, Über uns, Anfahrt und Footer. Warmes Weizengelb mit dunklem Krustenbraun und Mohnrot. Vorlage für Websites lokaler Läden, Handwerksbetriebe und Cafés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a warm neighbourhood bakery website, friendly and complete
+   IDEA the bakery's own shop window and chalk-board price list
+   PICTURE illustrated storefront with striped awning, loaves, pretzels and croissants on shelves, dog bowl by the door
+   COLOUR wheat yellow field, crust brown ink and wall, poppy red accent; night: lit window on dark brown
+   TYPE Titan One (bakery sign) + Nunito Sans
+   LAYOUT laptop: title and status across the top, storefront scene full width beneath; phone: title, scene, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b120c);--ink:light-dark(#2e1a0e,#f5e9d6);--mut:light-dark(#6e5444,#c4ad95);--sun:light-dark(#f6c443,#2b1d11);--sun2:light-dark(#fbd970,#3a2817);--wall:light-dark(#7a3b1d,#55291a);--wall2:light-dark(#5e2c14,#3e1d11);--glass:light-dark(#fff3cc,#ffcc66);--poppy:#e2452b;--panel:light-dark(#fbf1d8,#271a10);--line:light-dark(#ead9b4,#3d2b1c);--crust:#c47a33;--crust2:#8f4f1e}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Titan One","Arial Rounded MT Bold",system-ui,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,7vw,76px)}
+h2{font-size:clamp(32px,4.4vw,46px);margin-bottom:12px}
+h3{font-size:22px}
+a{color:inherit}
+p{margin:0 0 12px;max-width:62ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--wall2)}
+nav .in{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:10px max(5vw,16px)}
+.logo{font-family:"Titan One",system-ui,sans-serif;font-size:21px;text-decoration:none;margin-right:auto;color:var(--ink)}
+nav a.l{text-decoration:none;font-weight:700;padding:8px 2px;border-bottom:2px solid transparent}
+nav a.l:hover,nav a.l:focus-visible{border-color:var(--poppy)}
+.hero{background:var(--sun);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lead{font-size:19px;margin-top:14px}
+.status{display:inline-flex;align-items:center;gap:10px;background:var(--bg);border:2px solid var(--wall2);border-radius:999px;padding:8px 16px;font-weight:700}
+.dot{width:12px;height:12px;border-radius:50%;background:#2f9e44;flex:none}
+.closed .dot{background:var(--poppy)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;font:800 17px "Nunito Sans",sans-serif;text-decoration:none;border:2px solid var(--wall2);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn.p{background:var(--poppy);border-color:var(--poppy);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--poppy);outline-offset:2px}
+.scene,.ground{margin-inline:calc(-1 * max(5vw,16px));width:calc(100% + 2 * max(5vw,16px))}
+.scene{display:block;height:clamp(260px,34vw,420px);margin-top:28px}
+.ground{background:var(--wall2);height:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:700 16px "Nunito Sans",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--wall);border-color:var(--wall);color:#fff}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item b{font-size:18px}
+.item .pr{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item small{grid-column:1/-1;color:var(--mut);font-size:15px}
+.tag{display:inline-block;font-size:13px;font-weight:800;color:var(--poppy);margin-left:6px}
+.panel{background:var(--panel)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 64px}
+.hours{list-style:none;margin:8px 0 0;padding:0}
+.hours li{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.hours li span:last-child{white-space:nowrap}
+.hours li.today{background:var(--sun);border-radius:10px;font-weight:800;border-color:transparent}
+.note{color:var(--mut);font-size:15px}
+form{display:grid;gap:16px}
+label{font-weight:700;display:block;margin-bottom:6px}
+input,select{width:100%;min-height:48px;font:16px "Nunito Sans",sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.pick{display:grid;gap:8px}
+.q{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 12px;background:var(--bg);border:2px solid var(--line);border-radius:12px}
+.q .pr{color:var(--mut);white-space:nowrap;font-size:15px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:44px;height:44px;border-radius:10px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:800 20px "Nunito Sans",sans-serif;cursor:pointer}
+.step output{width:2ch;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
+.sum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-size:20px;font-weight:800}
+.err{color:var(--poppy);font-weight:700;min-height:1.4em;margin:0}
+.ok{background:var(--bg);border:2px solid #2f9e44;border-radius:14px;padding:20px}
+.ok ul{margin:8px 0 12px;padding-left:20px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:18px;margin-top:18px}
+.fact{border-top:3px solid var(--crust);padding-top:10px}
+.fact b{font-family:"Titan One",sans-serif;font-weight:400;font-size:30px;display:block}
+.contact dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 20px;margin:12px 0 0}
+.contact dt{font-weight:800}
+.contact dd{margin:0}
+footer{background:var(--wall2);color:#f5e9d6}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}
+footer a{color:#f5e9d6}
+.demo{font-size:14px;opacity:.85}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-26px)}}
+.st{animation:steam 3.6s ease-in-out infinite}
+.st:nth-child(2){animation-delay:1.2s}.st:nth-child(3){animation-delay:2.4s}
+@media(prefers-reduced-motion:reduce){.st{animation:none;opacity:.5}html{scroll-behavior:auto}}
+@media(max-width:860px){.top,.two,.menu{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav a.l{font-size:15px}.row2{grid-template-columns:minmax(0,1fr)}.scene{height:240px;margin-top:20px}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+<nav aria-label="Hauptnavigation"><div class="in">
+  <a class="logo" href="#start">Hollerbusch</a>
+  <a class="l" href="#sortiment">Sortiment</a>
+  <a class="l" href="#zeiten">Öffnungszeiten</a>
+  <a class="l" href="#vorbestellen">Vorbestellen</a>
+  <a class="l" href="#anfahrt">Anfahrt</a>
+</div></nav>
+
+<header class="band hero" id="start"><div class="in">
+  <div class="top">
+    <div>
+      <h1>Backstube Hollerbusch</h1>
+      <p class="lead">Sauerteigbrot, Laugenbrezeln und Blechkuchen aus unserer Backstube in der Lindenstraße. Jeden Morgen frisch, mit Mehl aus der Region.</p>
+    </div>
+    <div>
+      <div class="status" id="status"><span class="dot"></span><span id="stxt">Öffnungszeiten werden geladen</span></div>
+      <div class="btns">
+        <a class="btn p" href="#vorbestellen">Brot vorbestellen</a>
+        <a class="btn" href="#sortiment">Zum Sortiment</a>
+      </div>
+    </div>
+  </div>
+</div>
+<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustriertes Schaufenster der Bäckerei mit Markise, Broten, Brezeln und Croissants">
+  <defs>
+    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--glass)"/><stop offset="1" stop-color="var(--sun2)"/></linearGradient>
+    <pattern id="aw" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="30" height="60" fill="var(--poppy)"/><rect x="30" width="30" height="60" fill="#fff6e6"/></pattern>
+    <g id="loaf"><ellipse cx="0" cy="4" rx="46" ry="8" fill="#000" opacity=".15"/><path d="M-44 2C-44-26 44-26 44 2Z" fill="var(--crust)"/><path d="M-44 2C-30-6 30-6 44 2Z" fill="var(--crust2)"/><path d="M-30-12c10-8 20-10 30-12" stroke="#f2c27b" stroke-width="4" fill="none" stroke-linecap="round"/><g stroke="#7a3f14" stroke-width="3" stroke-linecap="round"><path d="M-20-10l10-8M-2-12l10-8M16-10l10-8"/></g></g>
+    <g id="brez" fill="none" stroke-linecap="round"><path d="M-30 0C-44-30 0-36 0-8C0-36 44-30 30 0C22 14-10 14-18-6M30 0C22 14 10 14 18-6" stroke="#8a4416" stroke-width="10"/><path d="M-30 0C-44-30 0-36 0-8C0-36 44-30 30 0" stroke="#b86a2c" stroke-width="4"/><g fill="#fff"><circle cx="-24" cy="-20" r="1.8"/><circle cx="20" cy="-22" r="1.8"/><circle cx="4" cy="-14" r="1.8"/></g></g>
+    <g id="crois"><path d="M-34 0C-30-24 30-24 34 0C20-6-20-6-34 0Z" fill="#d99441"/><g stroke="#9a5522" stroke-width="2.5" fill="none"><path d="M-16-14l6 10M0-17v12M16-14l-6 10"/></g><path d="M-26-8C-14-18 10-20 24-10" stroke="#f3cc8c" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+    <g id="wheat" stroke="#c98d2a" stroke-width="3" fill="#e0a83a"><path d="M0 0v-120" fill="none"/><ellipse cx="-7" cy="-100" rx="5" ry="10" transform="rotate(-25 -7 -100)"/><ellipse cx="7" cy="-92" rx="5" ry="10" transform="rotate(25 7 -92)"/><ellipse cx="-7" cy="-80" rx="5" ry="10" transform="rotate(-25 -7 -80)"/><ellipse cx="7" cy="-72" rx="5" ry="10" transform="rotate(25 7 -72)"/><ellipse cx="0" cy="-118" rx="4.5" ry="10"/></g>
+  </defs>
+  <circle cx="1040" cy="90" r="120" fill="var(--sun2)"/>
+  <circle cx="170" cy="40" r="70" fill="var(--sun2)" opacity=".7"/>
+  <g id="field"></g>
+  <rect x="280" y="70" width="640" height="290" fill="var(--wall)"/>
+  <rect x="280" y="70" width="18" height="290" fill="var(--wall2)"/>
+  <rect x="902" y="70" width="18" height="290" fill="#000" opacity=".18"/>
+  <rect x="300" y="44" width="600" height="40" rx="6" fill="var(--wall2)"/>
+  <text x="600" y="72" text-anchor="middle" font-family="Titan One,sans-serif" font-size="26" fill="#fff3cc">BACKSTUBE</text>
+  <path d="M268 96h664l-20 50H288Z" fill="url(#aw)"/>
+  <path d="M288 146q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0q15 18 30 0Z" fill="url(#aw)"/>
+  <rect x="268" y="96" width="664" height="6" fill="#000" opacity=".12"/>
+  <rect x="320" y="180" width="380" height="160" rx="4" fill="url(#gl)" stroke="var(--wall2)" stroke-width="10"/>
+  <path d="M326 186l90 0-60 148h-30Z" fill="#fff" opacity=".22"/>
+  <rect x="330" y="262" width="360" height="8" fill="var(--wall2)"/>
+  <rect x="330" y="328" width="360" height="8" fill="var(--wall2)"/>
+  <use href="#loaf" x="385" y="258"/><use href="#loaf" x="490" y="258"/><use href="#brez" x="590" y="254"/><use href="#brez" x="655" y="256"/>
+  <use href="#crois" x="370" y="324"/><use href="#crois" x="445" y="324"/><use href="#loaf" x="545" y="324"/><use href="#crois" x="640" y="324"/>
+  <g fill="none" stroke="var(--mut)" stroke-width="3" stroke-linecap="round"><path class="st" d="M490 230q-8-10 0-20q8-10 0-20"/><path class="st" d="M545 296q-8-10 0-20q8-10 0-20"/><path class="st" d="M385 230q-8-10 0-20q8-10 0-20"/></g>
+  <rect x="740" y="170" width="140" height="190" rx="6" fill="var(--wall2)"/>
+  <rect x="756" y="186" width="108" height="90" rx="4" fill="url(#gl)"/>
+  <rect x="756" y="290" width="108" height="56" rx="4" fill="#000" opacity=".15"/>
+  <circle cx="852" cy="300" r="6" fill="#f6c443"/>
+  <rect x="764" y="200" width="92" height="30" rx="4" fill="var(--bg)"/>
+  <text x="810" y="221" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="16" fill="var(--ink)" id="sign">OFFEN</text>
+  <ellipse cx="975" cy="352" rx="34" ry="6" fill="#000" opacity=".18"/>
+  <path d="M947 336h56l-6 16h-44Z" fill="#3b82c4"/><path d="M949 336h52" stroke="#a9d8ff" stroke-width="4"/>
+  <text x="975" y="326" text-anchor="middle" font-family="Nunito Sans,sans-serif" font-weight="800" font-size="13" paint-order="stroke" stroke="var(--sun)" stroke-width="4" fill="var(--ink)">für Hunde</text>
+</svg>
+<div class="ground"></div>
+</header>
+
+<section class="band" id="sortiment"><div class="in">
+  <h2>Unser Sortiment</h2>
+  <p>Alles wird bei uns im Haus gebacken. Sauerteige setzen wir am Vorabend an, damit sie über Nacht reifen.</p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="menu" id="menu" role="tabpanel"></div>
+  <p class="note">Preise inkl. MwSt. Allergene und Zutaten nennen wir Ihnen gern im Laden.</p>
+</div></section>
+
+<section class="band panel" id="zeiten"><div class="in two">
+  <div>
+    <h2>Öffnungszeiten</h2>
+    <p>Sonntags gibt es frische Brötchen und Hefezopf, solange der Vorrat reicht.</p>
+    <ul class="hours" id="hours"></ul>
+    <p class="note" style="margin-top:12px">An Feiertagen haben wir wie sonntags geöffnet.</p>
+  </div>
+  <div id="ueber">
+    <h2>Über uns</h2>
+    <p>Die Backstube Hollerbusch ist ein kleiner Familienbetrieb. Wir backen mit wenigen Zutaten, viel Zeit und ohne Fertigmischungen. Das Mehl kommt aus einer Mühle in der Nähe, die Butter aus der Region.</p>
+    <p>Hunde sind bei uns willkommen. Vor der Tür steht immer ein Wassernapf.</p>
+    <div class="facts">
+      <div class="fact"><b>18 Std.</b>Reifezeit für unser Roggenbrot</div>
+      <div class="fact"><b>4 Zutaten</b>im Bauernbrot: Mehl, Wasser, Salz, Sauerteig</div>
+      <div class="fact"><b>6:00 Uhr</b>gehen die ersten Brötchen über die Theke</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="vorbestellen"><div class="in two">
+  <div>
+    <h2>Brot vorbestellen</h2>
+    <p>Bestellen Sie bis 18 Uhr am Vortag, dann legen wir Ihnen alles zurück. Bezahlt wird bei der Abholung.</p>
+    <p class="note">Für größere Mengen, Feiern oder Torten rufen Sie uns am besten direkt an: 0123 456 789.</p>
+  </div>
+  <div id="formwrap">
+    <form id="f" novalidate>
+      <div class="row2">
+        <div><label for="nm">Name</label><input id="nm" autocomplete="name" placeholder="Vor- und Nachname"></div>
+        <div><label for="tel">Telefon</label><input id="tel" type="tel" autocomplete="tel" placeholder="Für Rückfragen"></div>
+      </div>
+      <div class="row2">
+        <div><label for="day">Abholtag</label><input id="day" type="date"></div>
+        <div><label for="time">Uhrzeit</label><select id="time"><option>6:00 – 8:00 Uhr</option><option selected>8:00 – 10:00 Uhr</option><option>10:00 – 12:00 Uhr</option><option>12:00 – 15:00 Uhr</option><option>15:00 – 18:30 Uhr</option></select></div>
+      </div>
+      <div><label>Was dürfen wir zurücklegen?</label><div class="pick" id="pick"></div></div>
+      <div class="sum"><span>Summe</span><span id="total">0,00 €</span></div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn p" type="submit">Vorbestellung abschicken</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="band panel contact" id="anfahrt"><div class="in two">
+  <div>
+    <h2>So finden Sie uns</h2>
+    <p>Direkt am Lindenplatz, gegenüber der Bushaltestelle. Fahrradständer gibt es vor dem Laden, Parkplätze in der Seitenstraße.</p>
+    <dl>
+      <dt>Adresse</dt><dd>Lindenstraße 12, 12345 Musterstadt</dd>
+      <dt>Telefon</dt><dd><a href="tel:+49123456789">0123 456 789</a></dd>
+      <dt>E-Mail</dt><dd><a href="mailto:hallo@backstube-hollerbusch.example">hallo@backstube-hollerbusch.example</a></dd>
+      <dt>Bus</dt><dd>Linie 4 und 11, Haltestelle Lindenplatz</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>Schauen Sie vorbei</h2>
+    <p>Am schönsten ist es morgens um sieben, wenn die ersten Bleche aus dem Ofen kommen. Oder bestellen Sie vor und holen Sie Ihr Brot ganz ohne Warten ab.</p>
+    <div class="btns"><a class="btn p" href="#vorbestellen">Jetzt vorbestellen</a><a class="btn" href="#zeiten">Öffnungszeiten</a></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <div><b style="font-family:'Titan One',sans-serif;font-weight:400;font-size:20px">Backstube Hollerbusch</b><br>Lindenstraße 12 · 12345 Musterstadt</div>
+  <div><a href="#start">Impressum</a> · <a href="#start">Datenschutz</a></div>
+  <p class="demo">Beispielseite: Laden, Adresse, Telefonnummer und Preise sind erfunden.</p>
+</div></footer>
+
+<script>
+{
+const eur=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cats=[
+ {k:'brot',n:'Brot',items:[
+  ['Bauernbrot','Roggenmischbrot mit 18 Stunden Sauerteig, kräftige Kruste',4.6,'1 kg','Beliebt'],
+  ['Dinkelvollkorn','100 % Dinkel, mit Sonnenblumen- und Kürbiskernen',5.2,'750 g',''],
+  ['Weizenkruste','Helles Landbrot, luftige Krume, lange Teigführung',4.2,'750 g',''],
+  ['Roggen pur','Reines Roggenbrot, saftig und lange frisch',4.9,'1 kg',''],
+  ['Kartoffelbrot','Mit gekochten Kartoffeln, besonders weich',4.4,'750 g',''],
+  ['Walnussbrot','Weizen-Roggen mit reichlich Walnüssen',5.6,'600 g','Nur Fr & Sa']]},
+ {k:'kl',n:'Brötchen & Brezeln',items:[
+  ['Kaisersemmel','Klassisch, knusprig, von Hand geschlagen',0.55,'Stück',''],
+  ['Laugenbrezel','Mit grobem Salz, frisch aus der Lauge',0.95,'Stück','Beliebt'],
+  ['Körnerbrötchen','Mit Saaten und Haferflocken',0.85,'Stück',''],
+  ['Croissant','Mit Butter, 27 Schichten',1.6,'Stück',''],
+  ['Laugenstange','Mit Käse überbacken',1.4,'Stück',''],
+  ['Rosinenschnecke','Hefeteig, Vanillecreme, Rosinen',1.9,'Stück','']]},
+ {k:'ku',n:'Kuchen',items:[
+  ['Butterkuchen','Vom Blech, mit Mandeln und viel Butter',2.2,'Stück','Beliebt'],
+  ['Zwetschgendatschi','Mit Streuseln, nur in der Saison',2.6,'Stück','Saison'],
+  ['Käsekuchen','Mit Quark, ohne Boden',2.8,'Stück',''],
+  ['Bienenstich','Mit Vanillecreme und Honig-Mandeln',2.9,'Stück',''],
+  ['Hefezopf','Mit Hagelzucker, auch sonntags',4.8,'500 g',''],
+  ['Marmorkuchen','Ganzer Kuchen, Kakao und Vanille',11.5,'Kastenform','']]}];
+let cur='brot';
+const tabs=document.getElementById('tabs'),menu=document.getElementById('menu');
+const drawMenu=()=>{
+  tabs.innerHTML=cats.map(c=>`<button class="tab" role="tab" id="tab-${c.k}" aria-selected="${c.k===cur}" data-k="${c.k}">${c.n}</button>`).join('');
+  const c=cats.find(x=>x.k===cur);
+  menu.innerHTML=c.items.map(([n,d,p,u,t])=>`<div class="item"><b>${n}${t?`<span class="tag">${t}</span>`:''}</b><span class="pr">${eur(p)}</span><small>${d} · ${u}</small></div>`).join('');
+};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b){cur=b.dataset.k;drawMenu();document.getElementById('tab-'+cur).focus();}});
+tabs.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=cats.findIndex(c=>c.k===cur);cur=cats[(i+(e.key==='ArrowRight'?1:cats.length-1))%cats.length].k;drawMenu();document.getElementById('tab-'+cur).focus();});
+drawMenu();
+
+/* Öffnungszeiten: Index = getDay() (0 = Sonntag) */
+const days=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
+const hrs={0:[7.5,11],1:[6,18.5],2:[6,18.5],3:[6,18.5],4:[6,18.5],5:[6,18.5],6:[6,13]};
+const fmt=h=>`${Math.floor(h)}:${String(Math.round(h%1*60)).padStart(2,'0')}`;
+const now=new Date(),wd=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById('hours').innerHTML=[1,2,3,4,5,6,0].map(d=>`<li class="${d===wd?'today':''}"><span>${days[d]}${d===wd?' (heute)':''}</span><span>${fmt(hrs[d][0])} – ${fmt(hrs[d][1])} Uhr</span></li>`).join('');
+const st=document.getElementById('status'),stxt=document.getElementById('stxt');
+const [o,c]=hrs[wd];
+if(h>=o&&h<c){stxt.textContent=`Jetzt geöffnet bis ${fmt(c)} Uhr`;}
+else{
+  st.classList.add('closed');document.getElementById('sign').textContent='ZU';
+  if(h<o)stxt.textContent=`Geschlossen, öffnet heute um ${fmt(o)} Uhr`;
+  else{const n=(wd+1)%7;stxt.textContent=`Geschlossen, öffnet morgen um ${fmt(hrs[n][0])} Uhr`;}
+}
+
+/* Vorbestellung */
+const pickList=[['Bauernbrot',4.6],['Dinkelvollkorn',5.2],['Laugenbrezel',0.95],['Kaisersemmel',0.55],['Croissant',1.6],['Butterkuchen',2.2]];
+const qty=pickList.map(()=>0);
+qty[0]=1;qty[2]=4;
+const pick=document.getElementById('pick'),total=document.getElementById('total');
+const drawPick=()=>{
+  pick.innerHTML=pickList.map(([n,p],i)=>`<div class="q"><span><b>${n}</b></span><span class="pr">${eur(p)}</span><span class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="${n} weniger">−</button><output id="q${i}" aria-live="polite">${qty[i]}</output><button type="button" data-i="${i}" data-d="1" aria-label="${n} mehr">+</button></span></div>`).join('');
+  total.textContent=eur(pickList.reduce((s,[,p],i)=>s+p*qty[i],0));
+};
+pick.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(30,qty[i]+ +b.dataset.d));drawPick();pick.querySelector(`button[data-i="${i}"][data-d="${b.dataset.d}"]`).focus();});
+drawPick();
+const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const day=document.getElementById('day');day.value=iso(t);day.min=iso(t);
+document.getElementById('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const nm=document.getElementById('nm').value.trim(),err=document.getElementById('err');
+  if(!nm){err.textContent='Bitte geben Sie Ihren Namen an.';document.getElementById('nm').focus();return;}
+  if(!qty.some(q=>q>0)){err.textContent='Bitte wählen Sie mindestens einen Artikel.';return;}
+  if(!day.value){err.textContent='Bitte wählen Sie einen Abholtag.';return;}
+  const [y,m,d]=day.value.split('-').map(Number),dd=new Date(y,m-1,d);
+  const lines=pickList.map(([n],i)=>qty[i]?`<li>${qty[i]} × ${n}</li>`:'').join('');
+  document.getElementById('formwrap').innerHTML=`<div class="ok"><h3>Danke, ${esc(nm)}!</h3><p>Wir legen für ${days[dd.getDay()]}, ${dd.toLocaleDateString('de-DE')}, ${esc(document.getElementById('time').value)} zurück:</p><ul>${lines}</ul><p><b>Summe ${total.textContent}</b>, zahlbar bei Abholung.</p><p class="note">Dies ist eine Beispielseite: Es wurde nichts verschickt. Auf einer echten Website ginge die Bestellung per E-Mail an den Laden.</p><button class="btn" type="button" id="again">Neue Bestellung</button></div>`;
+  document.getElementById('again').addEventListener('click',()=>location.reload());
+});
+
+/* Weizenfeld im Hintergrund */
+let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+document.getElementById('field').innerHTML=Array.from({length:22},(_,i)=>{const x=i<11?20+i*24+r()*10:940+(i-11)*24+r()*10;const sc=.7+r()*.6;return `<use href="#wheat" transform="translate(${x.toFixed(0)} 362) scale(${sc.toFixed(2)}) rotate(${(r()*14-7).toFixed(1)})"/>`;}).join('');
+}
+</script>
+</body>
+</html>

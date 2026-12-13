@@ -52,6 +52,13 @@ export function preis(n) {
   return `${Number(n).toLocaleString("de-DE")} ${SHOP.waehrung}`;
 }
 
+// Preis pro Stück je nach Menge (Mengenrabatt: staffel = [{ ab: 10, preis: 6 }, …])
+export function stueckpreis(p, menge) {
+  let best = Number(p.preis) || 0;
+  for (const s of p.staffel || []) if (menge >= s.ab && s.preis < best) best = s.preis;
+  return best;
+}
+
 export function datum(ts) {
   if (!ts) return "gerade eben";
   const d = ts.toDate ? ts.toDate() : new Date(ts);

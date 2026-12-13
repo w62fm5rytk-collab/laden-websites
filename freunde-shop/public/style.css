@@ -118,6 +118,14 @@ main { padding-block: 22px 120px; }
 .prod-emoji img { height: 84px; width: auto; display: block; }
 .reihe .gross img { height: 34px; width: auto; display: block; margin: 0 auto; }
 .prod p { color: var(--mut); font-size: 14px; flex: 1; }
+.staffel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.staffel-titel { font-size: 12px; font-weight: 800; color: var(--ok); width: 100%; }
+.chip {
+  border: 2px solid var(--line); background: var(--bg); border-radius: 999px; padding: 4px 10px;
+  font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.chip-an { border-color: var(--ok); background: var(--ok-soft); color: var(--ok); }
+.alt { color: var(--mut); font-weight: 400; }
 .prod-unten { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 4px; }
 .preis { font-weight: 800; }
 .stepper { display: inline-flex; align-items: center; gap: 8px; }
@@ -137,6 +145,8 @@ main { padding-block: 22px 120px; }
   box-shadow: 0 10px 30px #0004;
 }
 .korb-bar b { font-size: 17px; }
+.korb-bar > span { white-space: nowrap; }
+.korb-bar .btn { white-space: nowrap; }
 
 /* Dialog */
 dialog {

@@ -227,7 +227,7 @@ function zeichneProdukte() {
     const aus = p.aktiv === false;
     box.append(el("div", { class: `reihe${aus ? " aus" : ""}` },
       el("span", { class: "gross", "aria-hidden": "true" }, p.bild ? el("img", { src: p.bild, alt: "" }) : (p.emoji || "🎁")),
-      el("div", { class: "mitte" }, el("b", { text: p.name }), el("div", { class: "mut", text: `${preis(p.preis || 0)}${p.beschreibung ? " · " + p.beschreibung : ""}${aus ? " · ausgeblendet" : ""}` })),
+      el("div", { class: "mitte" }, el("b", { text: p.name }), el("div", { class: "mut", text: `${preis(p.preis || 0)}${staffelText(p.staffel) ? " · Rabatt " + staffelText(p.staffel) : ""}${p.beschreibung ? " · " + p.beschreibung : ""}${aus ? " · ausgeblendet" : ""}` })),
       el("div", { class: "knopfreihe" },
         el("button", { class: "btn btn-ghost btn-small", onclick: () => bearbeiten(p) }, "Bearbeiten"),
         el("button", { class: "btn btn-ghost btn-small", onclick: () => updateDoc(doc(db, "produkte", p.id), { aktiv: aus }).catch(console.error) }, aus ? "Einblenden" : "Ausblenden"),
@@ -241,6 +241,22 @@ async function beispieleAnlegen() {
   await batch.commit().catch((e) => { console.error(e); toast("Ging nicht."); });
 }
 
+function staffelText(st) {
+  return (st || []).map((x) => `${x.ab}=${x.preis}`).join(", ");
+}
+
+function staffelLesen(text) {
+  if (!text.trim()) return [];
+  const teile = text.split(",").map((t) => t.trim()).filter(Boolean);
+  const out = [];
+  for (const t of teile) {
+    const m = t.match(/^(\d+)\s*=\s*(\d+)$/);
+    if (!m) return null;
+    out.push({ ab: Number(m[1]), preis: Number(m[2]) });
+  }
+  return out.sort((a, b) => a.ab - b.ab);
+}
+
 function bearbeiten(p) {
   bearbeite = p.id;
   $("p-emoji").value = p.emoji || "";
@@ -248,6 +264,7 @@ function bearbeiten(p) {
   $("p-preis").value = p.preis ?? 0;
   $("p-beschreibung").value = p.beschreibung || "";
   $("p-bild").value = p.bild || "";
+  $("p-staffel").value = staffelText(p.staffel);
   $("prod-titel").textContent = "Produkt bearbeiten";
   $("p-speichern").textContent = "Speichern";
   $("p-abbrechen").hidden = false;
@@ -272,7 +289,9 @@ $("prod-form").addEventListener("submit", async (ev) => {
     preis: Math.max(0, Math.round(Number($("p-preis").value) || 0)),
     beschreibung: $("p-beschreibung").value.trim(),
     bild: $("p-bild").value.trim(),
+    staffel: staffelLesen($("p-staffel").value),
   };
+  if (!daten.staffel) return toast("Mengenrabatt bitte so schreiben: 10=6, 20=5");
   if (!daten.name) return;
   if (daten.bild && !/^(https:\/\/|bilder\/)/.test(daten.bild)) return toast("Bild-Link muss mit https:// oder bilder/ anfangen.");
   try {

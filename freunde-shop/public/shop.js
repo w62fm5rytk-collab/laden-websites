@@ -1,4 +1,4 @@
-import { auth, db, SHOP, el, preis, datum, statusPill, zuwenig, zeichneChat } from "./firebase-init.js";
+import { auth, db, SHOP, el, preis, stueckpreis, datum, statusPill, zuwenig, zeichneChat } from "./firebase-init.js";
 import { signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp,
@@ -136,8 +136,17 @@ function zeichneProdukte() {
         p.bild ? el("img", { src: p.bild, alt: "", loading: "lazy" }) : (p.emoji || "🎁")),
       el("h3", { text: p.name }),
       el("p", { text: p.beschreibung || "" }),
+      (p.staffel || []).length ? el("div", { class: "staffel" },
+        el("span", { class: "staffel-titel", text: "Mengenrabatt" }),
+        p.staffel.map((st) => el("button", {
+          class: `chip${menge >= st.ab ? " chip-an" : ""}`,
+          onclick: () => setze(p.id, st.ab),
+          "aria-label": `${st.ab} Stück für ${preis(st.ab * st.preis)} in den Korb`,
+        }, `${st.ab} Stück · ${preis(st.ab * st.preis)}`))) : null,
       el("div", { class: "prod-unten" },
-        el("span", { class: "preis", text: preis(p.preis || 0) }),
+        el("span", { class: "preis" }, menge && stueckpreis(p, menge) < (p.preis || 0)
+          ? [el("s", { class: "alt", text: preis(p.preis) }), " ", `je ${preis(stueckpreis(p, menge))}`]
+          : preis(p.preis || 0)),
         el("span", { class: "stepper" },
           el("button", { class: "icon-btn", "aria-label": `${p.name}: eins weniger`, disabled: menge === 0, onclick: () => aendere(p.id, -1) }, "−"),
           el("output", { "aria-live": "polite", text: menge }),
@@ -146,7 +155,11 @@ function zeichneProdukte() {
 }
 
 function aendere(id, d) {
-  const n = Math.max(0, Math.min(99, (korb[id] || 0) + d));
+  setze(id, (korb[id] || 0) + d);
+}
+
+function setze(id, wert) {
+  const n = Math.max(0, Math.min(99, wert));
   if (n) korb[id] = n; else delete korb[id];
   localStorage.setItem("korb-" + ich.uid, JSON.stringify(korb));
   zeichneProdukte();
@@ -156,21 +169,23 @@ function aendere(id, d) {
 function korbZeilen() {
   return Object.entries(korb)
     .map(([id, menge]) => ({ p: produkte.find((x) => x.id === id), menge }))
-    .filter((z) => z.p);
+    .filter((z) => z.p)
+    .map((z) => ({ ...z, stueck: stueckpreis(z.p, z.menge) }));
 }
 
 function zeichneKorb() {
   const zeilen = korbZeilen();
   const anzahl = zeilen.reduce((s, z) => s + z.menge, 0);
-  const summe = zeilen.reduce((s, z) => s + z.menge * (z.p.preis || 0), 0);
+  const summe = zeilen.reduce((s, z) => s + z.menge * z.stueck, 0);
   const imShop = !$("tab-shop").hidden;
   $("korb-bar").hidden = !anzahl || !imShop;
   $("korb-anzahl").textContent = anzahl === 1 ? "1 Sache" : `${anzahl} Sachen`;
   $("korb-summe").textContent = preis(summe);
   $("korb-summe2").textContent = preis(summe);
   $("korb-zeilen").replaceChildren(...zeilen.map((z) => el("li", {},
-    el("span", {}, `${z.menge} × ${z.p.emoji || "🎁"} ${z.p.name}`),
-    el("span", { text: preis(z.menge * (z.p.preis || 0)) }))));
+    el("span", {}, `${z.menge} × ${z.p.emoji || "🎁"} ${z.p.name}`,
+      z.stueck < (z.p.preis || 0) ? el("span", { class: "hint", text: ` (Rabatt: je ${preis(z.stueck)})` }) : null),
+    el("span", { text: preis(z.menge * z.stueck) }))));
 }
 
 $("korb-oeffnen").addEventListener("click", () => {
@@ -188,8 +203,8 @@ $("korb-senden").addEventListener("click", async () => {
     const ref = await addDoc(collection(db, "bestellungen"), {
       uid: ich.uid,
       name: ich.name,
-      positionen: zeilen.map((z) => ({ id: z.p.id, name: z.p.name, emoji: z.p.emoji || "🎁", preis: z.p.preis || 0, menge: z.menge })),
-      summe: zeilen.reduce((s, z) => s + z.menge * (z.p.preis || 0), 0),
+      positionen: zeilen.map((z) => ({ id: z.p.id, name: z.p.name, emoji: z.p.emoji || "🎁", preis: z.stueck, menge: z.menge })),
+      summe: zeilen.reduce((s, z) => s + z.menge * z.stueck, 0),
       notiz: $("korb-notiz").value.trim(),
       status: "offen",
       erstellt: serverTimestamp(),

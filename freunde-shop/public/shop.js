@@ -132,7 +132,8 @@ function zeichneProdukte() {
   for (const p of produkte) {
     const menge = korb[p.id] || 0;
     box.append(el("article", { class: "prod" },
-      el("div", { class: "prod-emoji", "aria-hidden": "true", text: p.emoji || "🎁" }),
+      el("div", { class: "prod-emoji", "aria-hidden": "true" },
+        p.bild ? el("img", { src: p.bild, alt: "", loading: "lazy" }) : (p.emoji || "🎁")),
       el("h3", { text: p.name }),
       el("p", { text: p.beschreibung || "" }),
       el("div", { class: "prod-unten" },

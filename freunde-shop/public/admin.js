@@ -226,7 +226,7 @@ function zeichneProdukte() {
   for (const p of produkte) {
     const aus = p.aktiv === false;
     box.append(el("div", { class: `reihe${aus ? " aus" : ""}` },
-      el("span", { class: "gross", "aria-hidden": "true", text: p.emoji || "🎁" }),
+      el("span", { class: "gross", "aria-hidden": "true" }, p.bild ? el("img", { src: p.bild, alt: "" }) : (p.emoji || "🎁")),
       el("div", { class: "mitte" }, el("b", { text: p.name }), el("div", { class: "mut", text: `${preis(p.preis || 0)}${p.beschreibung ? " · " + p.beschreibung : ""}${aus ? " · ausgeblendet" : ""}` })),
       el("div", { class: "knopfreihe" },
         el("button", { class: "btn btn-ghost btn-small", onclick: () => bearbeiten(p) }, "Bearbeiten"),
@@ -247,6 +247,7 @@ function bearbeiten(p) {
   $("p-name").value = p.name || "";
   $("p-preis").value = p.preis ?? 0;
   $("p-beschreibung").value = p.beschreibung || "";
+  $("p-bild").value = p.bild || "";
   $("prod-titel").textContent = "Produkt bearbeiten";
   $("p-speichern").textContent = "Speichern";
   $("p-abbrechen").hidden = false;
@@ -270,8 +271,10 @@ $("prod-form").addEventListener("submit", async (ev) => {
     name: $("p-name").value.trim(),
     preis: Math.max(0, Math.round(Number($("p-preis").value) || 0)),
     beschreibung: $("p-beschreibung").value.trim(),
+    bild: $("p-bild").value.trim(),
   };
   if (!daten.name) return;
+  if (daten.bild && !/^(https:\/\/|bilder\/)/.test(daten.bild)) return toast("Bild-Link muss mit https:// oder bilder/ anfangen.");
   try {
     if (bearbeite) await updateDoc(doc(db, "produkte", bearbeite), daten);
     else await addDoc(collection(db, "produkte"), { ...daten, aktiv: true, sort: produkte.length });

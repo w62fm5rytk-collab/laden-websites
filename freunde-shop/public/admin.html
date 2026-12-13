@@ -74,8 +74,8 @@
             <input id="p-name" type="text" maxlength="60" required placeholder="z. B. Pizza-Gutschein">
           </div>
           <div class="field preisfeld">
-            <label for="p-preis">Preis (<span class="waehrung">Taler</span>)</label>
-            <input id="p-preis" type="number" min="0" max="1000000" step="1" required value="10">
+            <label for="p-preis">Preis in €</label>
+            <input id="p-preis" type="number" min="0" max="1000000" step="0.01" required value="10">
           </div>
           <div class="field breit">
             <label for="p-bild">Bild-Link <span class="hint">(freiwillig, sonst wird das Emoji gezeigt, z. B. bilder/zigaretten.svg)</span></label>
@@ -86,7 +86,7 @@
             <input id="p-normal" type="number" min="0" max="100000" step="0.01" placeholder="z. B. 10">
           </div>
           <div class="field breit">
-            <label for="p-staffel">Mengenrabatt <span class="hint">(freiwillig: ab Stück = Preis pro Stück, z. B. 10=6, 20=5)</span></label>
+            <label for="p-staffel">Mengenrabatt <span class="hint">(freiwillig: ab Stück = Preis pro Stück in €, z. B. 10=6, 20=5)</span></label>
             <input id="p-staffel" type="text" maxlength="100" placeholder="10=6, 20=5">
           </div>
           <div class="field breit">

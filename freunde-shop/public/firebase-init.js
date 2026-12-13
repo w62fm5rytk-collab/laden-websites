@@ -6,7 +6,7 @@ import { initializeFirestore, connectFirestoreEmulator } from "https://www.gstat
 // Name des Ladens und der Spielwährung: hier ändern, wirkt überall.
 export const SHOP = {
   name: "Der Laden",
-  waehrung: "Taler",
+  waehrung: "€",
 };
 
 // Web-Konfiguration aus der Firebase-Konsole. Das ist kein Passwort:
@@ -53,7 +53,7 @@ export function el(tag, props = {}, ...kids) {
 }
 
 export function preis(n) {
-  return `${Number(n).toLocaleString("de-DE")} ${SHOP.waehrung}`;
+  return euro(n);
 }
 
 // Preis pro Stück je nach Menge (Mengenrabatt: staffel = [{ ab: 10, preis: 6 }, …])
@@ -67,7 +67,7 @@ export function euro(n) {
   return Number(n).toLocaleString("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
 }
 
-// Ersparnis gegenüber dem Normalpreis im echten Laden (1 Taler = 1 €)
+// Ersparnis gegenüber dem Normalpreis im echten Laden
 export function ersparnis(positionen) {
   return (positionen || []).reduce((s, p) => s + Math.max(0, (p.normalpreis || 0) - (p.preis || 0)) * (p.menge || 0), 0);
 }

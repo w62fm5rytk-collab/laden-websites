@@ -127,6 +127,8 @@ main { padding-block: 22px 120px; }
 }
 .spar-banner b { font-family: "Fredoka", system-ui, sans-serif; font-size: 30px; line-height: 1; }
 .spar-banner-text { font-weight: 800; }
+.spar-banner-klein { width: 100%; font-size: 13px; font-weight: 700; opacity: .8; }
+.korb-bar-spar { display: block; font-size: 13px; font-weight: 800; color: #6fe3a1; }
 .staffel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .staffel-titel { font-size: 12px; font-weight: 800; color: var(--ok); width: 100%; }
 .chip {

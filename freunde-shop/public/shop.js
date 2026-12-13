@@ -156,8 +156,8 @@ function zeichneProdukte() {
       el("h3", { text: p.name }),
       el("p", { text: p.beschreibung || "" }),
       p.normalpreis ? el("div", { class: "spar-zeile" },
-        el("span", {}, "Sonst ", el("s", { text: euro(p.normalpreis) }), " im Laden"),
-        el("b", { class: "spar", text: `du sparst ${euro(Math.max(0, p.normalpreis - stueckpreis(p, Math.max(menge, 1))))} pro Stück` })) : null,
+        el("span", {}, "Sonst ", el("s", { text: euro(p.normalpreis * Math.max(menge, 1)) }), " im Laden"),
+        menge > 0 ? el("b", { class: "spar", text: `${euro(Math.max(0, p.normalpreis - stueckpreis(p, menge)) * menge)} gespart` }) : null) : null,
       (p.staffel || []).length ? el("div", { class: "staffel" },
         el("span", { class: "staffel-titel", text: "Mengenrabatt" }),
         p.staffel.map((st) => el("button", {
@@ -203,6 +203,9 @@ function zeichneKorb() {
   $("korb-bar").hidden = !anzahl || !imShop;
   $("korb-anzahl").textContent = anzahl === 1 ? "1 Sache" : `${anzahl} Sachen`;
   $("korb-summe").textContent = preis(summe);
+  const sparBar = zeilen.reduce((s, z) => s + Math.max(0, (z.p.normalpreis || 0) - z.stueck) * z.menge, 0);
+  $("korb-bar-spar").hidden = !sparBar;
+  $("korb-bar-spar").textContent = `${euro(sparBar)} gespart`;
   $("korb-summe2").textContent = preis(summe);
   const spar = zeilen.reduce((s, z) => s + Math.max(0, (z.p.normalpreis || 0) - z.stueck) * z.menge, 0);
   $("korb-spar").hidden = !spar;
@@ -273,7 +276,7 @@ function zeichneBestellungen() {
   zeigeErsparnis(gesamt);
   const liste = $("meine-liste");
   liste.replaceChildren();
-  if (gesamt > 0) liste.append(sparBanner(gesamt));
+  $("spar-meine").replaceChildren(gesamt > 0 ? sparBanner(gesamt, bestellungen.filter((b) => b.status !== "abgelehnt").length) : "");
   if (!bestellungen.length) {
     liste.append(el("div", { class: "leer" }, el("span", { class: "gross", text: "🛒" }), "Du hast noch nichts bestellt."));
     $("meine-detail").replaceChildren(el("p", { class: "chat-leer", style: "padding:40px 16px", text: "Hier siehst du deine Bestellung und kannst mit dem Laden schreiben." }));
@@ -295,17 +298,18 @@ function zeichneBestellungen() {
   }
 }
 
-function sparBanner(betrag) {
+function sparBanner(betrag, anzahl) {
   return el("div", { class: "spar-banner" },
-    el("span", { class: "spar-banner-text", text: "Du hast schon" }),
+    el("span", { class: "spar-banner-text", text: "Du hast insgesamt" }),
     el("b", { text: euro(betrag) }),
-    el("span", { class: "spar-banner-text", text: "gespart" }));
+    el("span", { class: "spar-banner-text", text: "gespart" }),
+    anzahl ? el("span", { class: "spar-banner-klein", text: anzahl === 1 ? "mit 1 Bestellung" : `mit ${anzahl} Bestellungen` }) : null);
 }
 
 function zeigeErsparnis(betrag) {
   const box = $("spar-oben");
   box.replaceChildren();
-  if (betrag > 0) box.append(sparBanner(betrag));
+  if (betrag > 0) box.append(sparBanner(betrag, bestellungen.filter((b) => b.status !== "abgelehnt").length));
 }
 
 function oeffneBestellung(id) {

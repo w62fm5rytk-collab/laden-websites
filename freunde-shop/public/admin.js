@@ -226,12 +226,12 @@ function staffelText(st) {
 
 function staffelLesen(text) {
   if (!text.trim()) return [];
-  const teile = text.split(",").map((t) => t.trim()).filter(Boolean);
+  const teile = text.split(/;|,(?=\s*\d+\s*=)/).map((t) => t.trim()).filter(Boolean);
   const out = [];
   for (const t of teile) {
-    const m = t.match(/^(\d+)\s*=\s*(\d+)$/);
+    const m = t.match(/^(\d+)\s*=\s*(\d+(?:[.,]\d{1,2})?)$/);
     if (!m) return null;
-    out.push({ ab: Number(m[1]), preis: Number(m[2]) });
+    out.push({ ab: Number(m[1]), preis: Number(m[2].replace(",", ".")) });
   }
   return out.sort((a, b) => a.ab - b.ab);
 }
@@ -266,7 +266,7 @@ $("prod-form").addEventListener("submit", async (ev) => {
   const daten = {
     emoji: $("p-emoji").value.trim() || "🎁",
     name: $("p-name").value.trim(),
-    preis: Math.max(0, Math.round(Number($("p-preis").value) || 0)),
+    preis: Math.max(0, Math.round((Number($("p-preis").value) || 0) * 100) / 100),
     beschreibung: $("p-beschreibung").value.trim(),
     bild: $("p-bild").value.trim(),
     staffel: staffelLesen($("p-staffel").value),
@@ -311,11 +311,12 @@ function zeichneFreunde() {
   }
   for (const m of mitglieder) {
     const anzahl = bestellungen.filter((b) => b.uid === m.id).length;
+    const gespart = bestellungen.filter((b) => b.uid === m.id && b.status !== "abgelehnt").reduce((s, b) => s + ersparnis(b.positionen), 0);
     const zu = m.gesperrt === true;
     box.append(el("div", { class: `reihe${zu ? " aus" : ""}` },
       el("span", { class: "gross", "aria-hidden": "true", text: zu ? "🚫" : "🙂" }),
       el("div", { class: "mitte" }, el("b", { text: m.name }),
-        el("div", { class: "mut", text: `${m.ort || "?"} · dabei seit ${datum(m.erstellt)} · ${anzahl === 1 ? "1 Bestellung" : anzahl + " Bestellungen"}${zu ? " · gesperrt" : ""}` })),
+        el("div", { class: "mut", text: `${m.ort || "?"} · dabei seit ${datum(m.erstellt)} · ${anzahl === 1 ? "1 Bestellung" : anzahl + " Bestellungen"}${gespart ? " · " + euro(gespart) + " gespart" : ""}${zu ? " · gesperrt" : ""}` })),
       el("button", {
         class: zu ? "btn btn-ghost btn-small" : "btn btn-bad btn-small",
         onclick: () => (zu || confirm(`${m.name} sperren?`)) &&

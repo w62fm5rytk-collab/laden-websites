@@ -115,7 +115,8 @@ main { padding-block: 22px 120px; }
   display: flex; flex-direction: column; gap: 8px;
 }
 .prod-emoji { font-size: 56px; line-height: 1; height: 96px; display: grid; place-items: center; background: var(--acc-soft); border-radius: 14px; }
-.prod-emoji img { height: 84px; width: auto; display: block; }
+.prod-emoji:has(img) { height: 190px; }
+.prod-emoji img { height: 176px; width: auto; display: block; filter: drop-shadow(0 4px 6px #0002); }
 .reihe .gross img { height: 34px; width: auto; display: block; margin: 0 auto; }
 .prod p { color: var(--mut); font-size: 14px; flex: 1; }
 .staffel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }

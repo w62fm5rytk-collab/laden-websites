@@ -8,11 +8,7 @@ const $ = (id) => document.getElementById(id);
 document.title = SHOP.name;
 document.querySelectorAll(".shopname").forEach((n) => (n.textContent = SHOP.name));
 
-// Code aus dem Link übernehmen (…/?code=ABC)
-const params = new URLSearchParams(location.search);
-if (params.get("code")) $("login-code").value = params.get("code").toUpperCase();
-
-let ich = null;          // { uid, name, code }
+let ich = null;          // { uid, name, ort }
 let produkte = [];
 let bestellungen = [];
 let korb = {};           // produktId -> menge
@@ -41,6 +37,8 @@ onAuthStateChanged(auth, async (user) => {
     if (snap.exists()) {
       ich = { uid: user.uid, ...snap.data() };
       $("login-name").value = ich.name;
+      $("login-ort").value = ich.ort || "";
+      if (ich.gesperrt) return gesperrt();
       return betreteLaden();
     }
   } catch (e) {
@@ -52,30 +50,24 @@ onAuthStateChanged(auth, async (user) => {
 $("login-form").addEventListener("submit", async (ev) => {
   ev.preventDefault();
   const name = $("login-name").value.trim();
-  const code = $("login-code").value.trim().toUpperCase();
+  const ort = $("login-ort").value.trim();
   const fehler = $("login-fehler");
   fehler.textContent = "";
-  if (!name || !code) return;
-  if (!/^[A-Z0-9-]{3,30}$/.test(code)) {
-    fehler.textContent = "Der Code stimmt nicht.";
-    return;
-  }
+  if (!name || !ort) return;
   const knopf = ev.submitter;
   knopf.disabled = true;
   try {
     const user = auth.currentUser || (await signInAnonymously(auth)).user;
     const ref = doc(db, "mitglieder", user.uid);
     const alt = await getDoc(ref);
-    if (alt.exists()) await updateDoc(ref, { name, code });
-    else await setDoc(ref, { name, code, erstellt: serverTimestamp() });
-    ich = { uid: user.uid, name, code };
-    if (params.has("code")) history.replaceState(null, "", location.pathname + (params.has("emulator") ? "?emulator" : ""));
+    if (alt.exists() && alt.data().gesperrt) return gesperrt();
+    if (alt.exists()) await updateDoc(ref, { name, ort });
+    else await setDoc(ref, { name, ort, erstellt: serverTimestamp() });
+    ich = { uid: user.uid, name, ort };
     betreteLaden();
   } catch (e) {
     console.error(e);
-    fehler.textContent = zuwenig(e)
-      ? "Der Code stimmt nicht. Frag nochmal nach!"
-      : "Das hat nicht geklappt. Versuch es gleich nochmal.";
+    fehler.textContent = "Das hat nicht geklappt. Versuch es gleich nochmal.";
   } finally {
     knopf.disabled = false;
   }
@@ -83,15 +75,13 @@ $("login-form").addEventListener("submit", async (ev) => {
 
 $("name-aendern").addEventListener("click", () => {
   stoppeAlles();
-  $("login-code").value = ich?.code || "";
   zeige("login");
   $("login-name").focus();
 });
 
-function rausgeflogen() {
+function gesperrt() {
   stoppeAlles();
-  $("login-fehler").textContent = "Dein Code gilt nicht mehr. Frag nach einem neuen!";
-  $("login-code").value = "";
+  $("login-fehler").textContent = "Du bist gerade gesperrt. Frag beim Laden nach!";
   zeige("login");
 }
 
@@ -99,8 +89,14 @@ function rausgeflogen() {
 function betreteLaden() {
   stoppeAlles();
   $("wer-name").textContent = ich.name;
+  $("wer-ort").textContent = ich.ort;
   korb = JSON.parse(localStorage.getItem("korb-" + ich.uid) || "{}");
   zeige("app");
+
+  // Sperre sofort mitbekommen
+  abos.push(onSnapshot(doc(db, "mitglieder", ich.uid), (snap) => {
+    if (!snap.exists() || snap.data().gesperrt) gesperrt();
+  }, (e) => console.error(e)));
 
   abos.push(onSnapshot(collection(db, "produkte"), (snap) => {
     produkte = snap.docs
@@ -110,14 +106,14 @@ function betreteLaden() {
     for (const id of Object.keys(korb)) if (!produkte.find((p) => p.id === id)) delete korb[id];
     zeichneProdukte();
     zeichneKorb();
-  }, (e) => (zuwenig(e) ? rausgeflogen() : console.error(e))));
+  }, (e) => (zuwenig(e) ? gesperrt() : console.error(e))));
 
   abos.push(onSnapshot(query(collection(db, "bestellungen"), where("uid", "==", ich.uid)), (snap) => {
     bestellungen = snap.docs
       .map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }))
       .sort((a, b) => (b.erstellt?.toMillis?.() ?? 0) - (a.erstellt?.toMillis?.() ?? 0));
     zeichneBestellungen();
-  }, (e) => (zuwenig(e) ? rausgeflogen() : console.error(e))));
+  }, (e) => (zuwenig(e) ? gesperrt() : console.error(e))));
 }
 
 function zeichneProdukte() {
@@ -203,6 +199,7 @@ $("korb-senden").addEventListener("click", async () => {
     const ref = await addDoc(collection(db, "bestellungen"), {
       uid: ich.uid,
       name: ich.name,
+      ort: ich.ort,
       positionen: zeilen.map((z) => ({ id: z.p.id, name: z.p.name, emoji: z.p.emoji || "🎁", preis: z.stueck, menge: z.menge })),
       summe: zeilen.reduce((s, z) => s + z.menge * z.stueck, 0),
       notiz: $("korb-notiz").value.trim(),
@@ -222,7 +219,7 @@ $("korb-senden").addEventListener("click", async () => {
     toast("Bestellung ist raus! 🎉");
   } catch (e) {
     console.error(e);
-    $("korb-fehler").textContent = zuwenig(e) ? "Du darfst gerade nicht bestellen. Ist dein Code noch gültig?" : "Das hat nicht geklappt. Versuch es nochmal.";
+    $("korb-fehler").textContent = zuwenig(e) ? "Du darfst gerade nicht bestellen." : "Das hat nicht geklappt. Versuch es nochmal.";
   } finally {
     knopf.disabled = false;
   }

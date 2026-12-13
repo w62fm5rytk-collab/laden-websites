@@ -20,15 +20,15 @@
   <div class="login-card">
     <span class="logo-hund" aria-hidden="true">🐶</span>
     <h1 class="shopname">Lennys Laden</h1>
-    <p class="hint">Nur für Freunde. Mit deinem Code kommst du rein.</p>
+    <p class="hint">Nur für Freunde. Sag uns kurz, wer du bist.</p>
     <form id="login-form" autocomplete="off">
       <div class="field">
         <label for="login-name">Dein Name</label>
         <input id="login-name" type="text" maxlength="40" required placeholder="z. B. Lisa">
       </div>
       <div class="field">
-        <label for="login-code">Code</label>
-        <input id="login-code" class="code-input" type="text" maxlength="30" required placeholder="CODE">
+        <label for="login-ort">Wo wohnst du? <span class="hint">(nur der Ort, keine Adresse)</span></label>
+        <input id="login-ort" type="text" maxlength="60" required placeholder="z. B. Hamburg">
       </div>
       <button class="btn" type="submit">Rein in den Laden 🐾</button>
       <p id="login-fehler" class="fehler" role="alert"></p>
@@ -45,7 +45,7 @@
         <button class="tab" role="tab" data-tab="shop" aria-selected="true">Laden</button>
         <button class="tab" role="tab" data-tab="meine" aria-selected="false">Meine Bestellungen<span id="badge-meine" class="badge" hidden></span></button>
       </nav>
-      <span class="wer">Hallo, <b id="wer-name"></b> · <button class="link-btn" id="name-aendern">Name ändern</button></span>
+      <span class="wer">Hallo, <b id="wer-name"></b> aus <span id="wer-ort"></span> · <button class="link-btn" id="name-aendern">Ändern</button></span>
     </div>
   </header>
 

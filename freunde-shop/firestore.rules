@@ -2,8 +2,8 @@ rules_version = '2';
 
 // Regeln für den Freunde-Shop.
 // - Chefs stehen in /admins/{uid} (nur über die Firebase-Konsole änderbar).
-// - Freunde kommen mit einem Code aus /codes rein und stehen dann in /mitglieder/{uid}.
-// - Wird ein Code gelöscht, verlieren alle Freunde mit diesem Code den Zugang.
+// - Freunde melden sich mit Name und Wohnort an und stehen dann in /mitglieder/{uid}.
+// - Der Chef kann Freunde sperren (gesperrt: true), dann dürfen sie nichts mehr.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -23,17 +23,11 @@ service cloud.firestore {
     function isMember() {
       return signedIn()
         && exists(memberPath())
-        && exists(/databases/$(database)/documents/codes/$(get(memberPath()).data.code));
+        && get(memberPath()).data.get('gesperrt', false) != true;
     }
 
-    function validName(n) {
-      return n is string && n.size() > 0 && n.size() <= 40;
-    }
-
-    function validCode(c) {
-      return c is string
-        && c.matches('^[A-Z0-9-]{3,30}$')
-        && exists(/databases/$(database)/documents/codes/$(c));
+    function validText(t, max) {
+      return t is string && t.size() > 0 && t.size() <= max;
     }
 
     match /admins/{uid} {
@@ -41,21 +35,23 @@ service cloud.firestore {
       allow list, write: if false;
     }
 
-    match /codes/{code} {
-      allow read, write: if isAdmin();
-    }
-
     match /mitglieder/{uid} {
-      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
-      allow create: if signedIn() && request.auth.uid == uid
-        && request.resource.data.keys().hasOnly(['name', 'code', 'erstellt'])
-        && validName(request.resource.data.name)
-        && validCode(request.resource.data.code)
+      function own() {
+        return signedIn() && request.auth.uid == uid;
+      }
+
+      allow read: if own() || isAdmin();
+      allow create: if own()
+        && request.resource.data.keys().hasOnly(['name', 'ort', 'erstellt'])
+        && validText(request.resource.data.name, 40)
+        && validText(request.resource.data.ort, 60)
         && request.resource.data.erstellt == request.time;
-      allow update: if signedIn() && request.auth.uid == uid
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'code'])
-        && validName(request.resource.data.name)
-        && validCode(request.resource.data.code);
+      allow update: if (own()
+          && resource.data.get('gesperrt', false) != true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'ort'])
+          && validText(request.resource.data.name, 40)
+          && validText(request.resource.data.ort, 60))
+        || (isAdmin() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['gesperrt']));
       allow delete: if isAdmin();
     }
 
@@ -72,10 +68,11 @@ service cloud.firestore {
       allow read: if isAdmin() || own();
 
       allow create: if isMember()
-        && request.resource.data.keys().hasOnly(['uid', 'name', 'positionen', 'summe', 'notiz', 'status',
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'ort', 'positionen', 'summe', 'notiz', 'status',
              'erstellt', 'letzteNachricht', 'ungelesenAdmin', 'ungelesenKunde'])
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name == get(memberPath()).data.name
+        && request.resource.data.ort == get(memberPath()).data.ort
         && request.resource.data.status == 'offen'
         && request.resource.data.positionen is list
         && request.resource.data.positionen.size() > 0

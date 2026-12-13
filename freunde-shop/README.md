@@ -1,6 +1,6 @@
 # Lennys Laden – Spiel-Shop für Freunde
 
-Ein Laden nur zum Spaß: Freunde kommen mit einem Code rein, bestellen mit Spielgeld (Taler),
+Ein Laden nur zum Spaß: Freunde melden sich mit Name und Wohnort an, bestellen mit Spielgeld (Taler),
 und du chattest mit ihnen über jede Bestellung.
 
 - **Laden für Freunde:** https://website-9663a.web.app
@@ -10,12 +10,14 @@ und du chattest mit ihnen über jede Bestellung.
 
 | Wer | Was |
 | --- | --- |
-| Freunde | Link öffnen (z. B. `…/?code=LENNY`), Namen eingeben, aussuchen, bestellen, chatten |
-| Du (Chef) | Mit Google anmelden, Bestellungen sehen, Status setzen, antworten, Produkte und Codes verwalten |
+| Freunde | Link öffnen, Name und Wohnort (nur Ort) eingeben, aussuchen, bestellen, chatten |
+| Du (Chef) | Mit Google anmelden, Bestellungen sehen, Status setzen, antworten, Produkte verwalten, Freunde sperren |
 
-- Ein Code kann für alle gelten oder für jeden einen eigenen geben.
-- Wird ein Code gelöscht, kommt keiner mehr damit rein, auch wer schon drin war.
+- Wer den Link hat, kann sich anmelden. Gesperrte Freunde können nichts mehr sehen oder bestellen.
+- Man bleibt im selben Browser angemeldet, auch nach Schließen des Tabs.
+  Neues Gerät, anderer Browser, privater Modus oder gelöschte Browserdaten = neue Anmeldung, alte Bestellungen sind dort nicht zu sehen.
 - Jeder Freund sieht nur seine eigenen Bestellungen und Chats.
+- Produkte können einen Mengenrabatt haben (Feld „Mengenrabatt“, z. B. `10=6, 20=5`).
 
 ## Dateien
 
@@ -31,10 +33,9 @@ und du chattest mit ihnen über jede Bestellung.
 
 ```
 admins/{uid}                     Chefs (nur über die Firebase-Konsole anlegen)
-codes/{CODE}                     gültige Zugangscodes
-mitglieder/{uid}                 Freunde: name, code
-produkte/{id}                    emoji, name, beschreibung, preis, aktiv
-bestellungen/{id}                uid, name, positionen, summe, notiz, status
+mitglieder/{uid}                 Freunde: name, ort, gesperrt
+produkte/{id}                    emoji, bild, name, beschreibung, preis, staffel, aktiv
+bestellungen/{id}                uid, name, ort, positionen, summe, notiz, status
 bestellungen/{id}/nachrichten/   Chat zur Bestellung
 ```
 

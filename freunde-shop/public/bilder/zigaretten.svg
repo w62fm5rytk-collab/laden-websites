@@ -1,63 +1,121 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 8 184 216" width="368" height="432" role="img" aria-label="Zigarettenschachtel Maldoro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 256 336" width="384" height="504" role="img" aria-label="Zigarettenschachtel Maldoro">
   <defs>
-    <linearGradient id="rot" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d32a2a"/><stop offset="1" stop-color="#b81d1d"/>
+    <linearGradient id="rotV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#e2262b"/><stop offset=".55" stop-color="#d11d22"/><stop offset="1" stop-color="#b8161b"/>
     </linearGradient>
-    <linearGradient id="seite" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#9e1717"/><stop offset="1" stop-color="#b52020"/>
+    <linearGradient id="weissV" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e9e9"/>
     </linearGradient>
-    <filter id="weich" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="1.1"/>
-    </filter>
+    <linearGradient id="rotS" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#a51217"/><stop offset="1" stop-color="#c01a1f"/>
+    </linearGradient>
+    <linearGradient id="weissS" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#efefef"/>
+    </linearGradient>
+    <linearGradient id="deckel" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#f4f4f4"/><stop offset="1" stop-color="#dcdcdc"/>
+    </linearGradient>
+    <linearGradient id="glanz" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="nameHell" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffd6d6" stop-opacity=".75"/>
+    </linearGradient>
+    <linearGradient id="nameRot" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e2262b"/><stop offset="1" stop-color="#f4a3a5"/>
+    </linearGradient>
+    <radialGradient id="schatten" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="weich" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="sehrweich" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
+    <clipPath id="dach"><polygon points="30,273 122,244 214,273 214,330 30,330"/></clipPath>
+    <clipPath id="front"><rect x="30" y="44" width="184" height="286"/></clipPath>
   </defs>
 
+  <!-- Schatten -->
+  <ellipse cx="145" cy="334" rx="124" ry="10" fill="url(#schatten)"/>
+
   <!-- Deckel oben -->
-  <polygon points="20,32 52,18 182,18 150,32" fill="#e04848"/>
-  <polygon points="20,32 52,18 182,18 150,32" fill="#fff" opacity=".18"/>
+  <polygon points="30,44 72,26 256,26 214,44" fill="url(#deckel)"/>
+  <polygon points="30,44 72,26 118,26 78,44" fill="#c9181d"/>
+  <line x1="30" y1="44" x2="214" y2="44" stroke="#fff" stroke-width=".8" opacity=".7"/>
 
   <!-- Vorderseite -->
-  <rect x="20" y="32" width="130" height="184" fill="url(#rot)"/>
-  <line x1="20" y1="62" x2="150" y2="62" stroke="#8f1515" stroke-width="1" opacity=".6"/>
+  <g clip-path="url(#front)">
+    <rect x="30" y="44" width="184" height="286" fill="url(#rotV)"/>
+    <!-- Deckelkante mit weißem Keil -->
+    <polygon points="112,44 214,44 214,62" fill="url(#weissV)"/>
+    <line x1="30" y1="84" x2="214" y2="84" stroke="#7d0f12" stroke-width="1" opacity=".55"/>
+    <line x1="30" y1="85.2" x2="214" y2="85.2" stroke="#fff" stroke-width=".6" opacity=".25"/>
 
-  <!-- Warnhinweis (Spaß-Version) -->
-  <rect x="20" y="66" width="130" height="92" fill="#111"/>
-  <text font-family="Arial, Helvetica, sans-serif" font-weight="700" fill="#fff" font-size="12">
-    <tspan x="27" y="83" textLength="100" lengthAdjust="spacingAndGlyphs">Spielen erhöht das</tspan>
-    <tspan x="27" y="98" textLength="116" lengthAdjust="spacingAndGlyphs">Risiko, Spaß zu haben</tspan>
-  </text>
-  <rect x="24" y="104" width="122" height="13" fill="#f6d000"/>
-  <text x="27" y="113" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="6.2" fill="#111" textLength="116" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Ab 10 Stück wird’s billiger.</text>
-  <!-- Rauchschwaden -->
-  <g fill="none" stroke="#e6e6e6" stroke-linecap="round" filter="url(#weich)">
-    <path d="M70 158 C 66 150, 78 146, 72 138 C 66 130, 84 126, 80 120 C 77 115, 90 114, 98 118" stroke-width="4" opacity=".35"/>
-    <path d="M74 158 C 72 151, 82 147, 79 140 C 76 133, 92 131, 94 125 C 96 120, 108 121, 114 124" stroke-width="2" opacity=".5"/>
-    <path d="M78 158 C 80 152, 74 146, 82 141 C 90 136, 86 130, 98 128 C 108 126, 112 132, 124 128" stroke-width="1.2" opacity=".55"/>
-    <path d="M66 156 C 60 148, 66 140, 58 134 C 52 129, 58 122, 52 120" stroke-width="3" opacity=".25"/>
+    <!-- Warnhinweis -->
+    <rect x="30" y="88" width="184" height="148" fill="#0d0d0d"/>
+    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#fff" font-size="20">
+      <tspan x="38" y="112" textLength="150" lengthAdjust="spacingAndGlyphs">Spielen erhöht das</tspan>
+      <tspan x="38" y="135" textLength="168" lengthAdjust="spacingAndGlyphs">Risiko, Spaß zu haben</tspan>
+    </text>
+    <rect x="34" y="144" width="176" height="21" fill="#f7d417"/>
+    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#111" font-size="7.4">
+      <tspan x="37" y="152.5" textLength="120" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Der Laden hilft:</tspan>
+      <tspan x="37" y="161.5" textLength="168" lengthAdjust="spacingAndGlyphs">Ab 10 Stück wird’s billiger (kostenfrei), nur mit Spielgeld</tspan>
+    </text>
+    <!-- Rauch -->
+    <g fill="none" stroke="#e8e2dc" stroke-linecap="round">
+      <path d="M126 236 C 118 222, 140 214, 130 200 C 122 189, 146 184, 140 174" stroke-width="9" opacity=".12" filter="url(#sehrweich)"/>
+      <path d="M128 236 C 122 224, 138 216, 132 204 C 126 193, 148 188, 150 178 C 152 170, 166 172, 172 176" stroke-width="2.6" opacity=".45" filter="url(#weich)"/>
+      <path d="M132 236 C 136 226, 124 218, 136 210 C 148 202, 138 194, 154 190 C 166 187, 170 194, 184 188" stroke-width="1.6" opacity=".5" filter="url(#weich)"/>
+      <path d="M124 236 C 114 226, 120 214, 110 206 C 100 198, 108 188, 98 184" stroke-width="2.2" opacity=".3" filter="url(#weich)"/>
+      <path d="M150 210 C 160 204, 168 210, 178 200 C 186 192, 196 196, 204 190" stroke-width="5" opacity=".1" filter="url(#sehrweich)"/>
+    </g>
+
+    <!-- weißes Dach -->
+    <polygon points="30,273 122,244 214,273 214,330 30,330" fill="url(#weissV)"/>
+    <polyline points="30,273 122,244 214,273" fill="none" stroke="#9e1216" stroke-width=".6" opacity=".35"/>
+
+    <!-- Name: hell auf Rot, rot auf Weiß -->
+    <text x="38" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="url(#nameHell)" textLength="168" lengthAdjust="spacingAndGlyphs">Maldoro</text>
+    <g clip-path="url(#dach)">
+      <text x="38" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="url(#nameRot)" textLength="168" lengthAdjust="spacingAndGlyphs">Maldoro</text>
+    </g>
+    <text x="122" y="318" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.2" fill="#a9a9a9" letter-spacing="1.6">feinster Spielgeld-Tabak</text>
+
+    <!-- Licht -->
+    <rect x="30" y="44" width="184" height="286" fill="url(#glanz)"/>
   </g>
-
-  <!-- Name -->
-  <text x="85" y="192" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" fill="#fff" opacity=".9" textLength="112" lengthAdjust="spacingAndGlyphs">Maldoro</text>
-  <text x="85" y="208" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-size="8" fill="#ffd2cc" letter-spacing=".6">feinster Spielgeld-Tabak</text>
+  <line x1="30.5" y1="44" x2="30.5" y2="330" stroke="#fff" stroke-width="1" opacity=".35"/>
 
   <!-- rechte Seite -->
-  <g transform="translate(150,32) skewY(-25)">
-    <rect x="0" y="0" width="32" height="184" fill="url(#seite)"/>
-    <rect x="0" y="70" width="32" height="114" fill="#f2f2f2"/>
-    <rect x="0" y="70" width="32" height="114" fill="#000" opacity=".06"/>
+  <g transform="translate(214,44) skewY(-23.2)">
+    <rect x="0" y="0" width="42" height="286" fill="url(#rotS)"/>
+    <line x1="0" y1="40" x2="42" y2="40" stroke="#6d0b0e" stroke-width="1" opacity=".5"/>
+    <rect x="0" y="160" width="42" height="126" fill="url(#weissS)"/>
     <!-- Strichcode -->
-    <g fill="#222">
-      <rect x="22" y="8" width="1.2" height="40"/><rect x="24.2" y="8" width=".6" height="40"/>
-      <rect x="25.6" y="8" width="1.6" height="40"/><rect x="28" y="8" width=".8" height="40"/>
-      <rect x="29.4" y="8" width="1.2" height="40"/>
+    <rect x="28" y="56" width="11" height="80" fill="#f4f4f4"/>
+    <g fill="#1a1a1a">
+      <rect x="29.5" y="60" width="8" height="1.4"/><rect x="29.5" y="63" width="8" height=".7"/>
+      <rect x="29.5" y="65" width="8" height="2"/><rect x="29.5" y="68.6" width="8" height=".8"/>
+      <rect x="29.5" y="71" width="8" height="1.2"/><rect x="29.5" y="74" width="8" height="2.4"/>
+      <rect x="29.5" y="78" width="8" height=".7"/><rect x="29.5" y="80" width="8" height="1.5"/>
+      <rect x="29.5" y="83" width="8" height=".8"/><rect x="29.5" y="85.5" width="8" height="2"/>
+      <rect x="29.5" y="89" width="8" height="1"/><rect x="29.5" y="91.5" width="8" height="1.6"/>
+      <rect x="29.5" y="95" width="8" height=".7"/><rect x="29.5" y="97" width="8" height="2.2"/>
+      <rect x="29.5" y="101" width="8" height="1"/><rect x="29.5" y="103.5" width="8" height="1.4"/>
+      <rect x="29.5" y="106.5" width="8" height=".8"/><rect x="29.5" y="109" width="8" height="2"/>
+      <rect x="29.5" y="112.5" width="8" height="1.2"/><rect x="29.5" y="115.5" width="8" height=".7"/>
+      <rect x="29.5" y="117.5" width="8" height="2.4"/><rect x="29.5" y="121.5" width="8" height="1"/>
+      <rect x="29.5" y="124" width="8" height="1.6"/><rect x="29.5" y="127.5" width="8" height=".8"/>
+      <rect x="29.5" y="130" width="8" height="2"/>
     </g>
-    <rect x="21" y="7" width="10.5" height="42" fill="none" stroke="#fff" stroke-width="1.4" opacity=".9"/>
-    <text transform="translate(12 78) rotate(90)" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="7.5" fill="#222">
-      <tspan x="0" y="0">Enthält 0 % echten</tspan>
-      <tspan x="0" y="9">Tabak. Nur Spielgeld.</tspan>
+    <text transform="translate(8 64) rotate(90)" font-family="Arial, Helvetica, sans-serif" font-size="4.6" fill="#ffd0d0" opacity=".9">
+      <tspan x="0" y="0">Nur Spielgeld.</tspan>
+      <tspan x="0" y="6">Bitte nur für Freunde.</tspan>
     </text>
-    <text transform="translate(4 10) rotate(90)" font-family="Arial, Helvetica, sans-serif" font-size="4.5" fill="#ffd2cc">
-      <tspan x="0" y="0">Lennys Laden</tspan>
-      <tspan x="0" y="6">nur für Freunde</tspan>
+    <text transform="translate(12 168) rotate(90)" font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#1a1a1a">
+      <tspan x="0" y="0" textLength="110" lengthAdjust="spacingAndGlyphs">Enthält 0 % echten Tabak,</tspan>
+      <tspan x="0" y="12" textLength="104" lengthAdjust="spacingAndGlyphs">dafür 100 % Spielgeld.</tspan>
     </text>
+    <rect x="0" y="0" width="42" height="286" fill="#000" opacity=".06"/>
   </g>
 </svg>

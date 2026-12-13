@@ -19,7 +19,7 @@
   <div class="login-card">
     <span class="logo-hund" aria-hidden="true">👑</span>
     <h1>Chef-Seite</h1>
-    <p class="hint"><span class="shopname">Lennys Laden</span>: Bestellungen, Chat, Produkte und Codes.</p>
+    <p class="hint"><span class="shopname">Lennys Laden</span>: Bestellungen, Chat, Produkte und Freunde.</p>
     <div style="margin-top:22px">
       <button class="btn" id="google-login" style="width:100%">Mit Google anmelden</button>
       <p id="login-fehler" class="fehler" role="alert"></p>
@@ -41,7 +41,6 @@
       <nav class="tabs" role="tablist">
         <button class="tab" role="tab" data-tab="bestellungen" aria-selected="true">Bestellungen<span id="badge-best" class="badge" hidden></span></button>
         <button class="tab" role="tab" data-tab="produkte" aria-selected="false">Produkte</button>
-        <button class="tab" role="tab" data-tab="codes" aria-selected="false">Codes &amp; Links</button>
         <button class="tab" role="tab" data-tab="freunde" aria-selected="false">Freunde</button>
       </nav>
       <button class="link-btn" id="abmelden">Abmelden</button>
@@ -102,35 +101,19 @@
       </div>
     </section>
 
-    <section id="tab-codes" hidden>
-      <div class="karte">
-        <h2 style="margin-bottom:6px">Neuer Code</h2>
-        <p class="hint">Mit einem Code kommen Freunde rein. Du kannst einen Code für alle machen oder für jeden einen eigenen. Löschst du einen Code, kommt keiner mehr damit rein.</p>
-        <form id="code-form" class="form-grid" style="grid-template-columns:1fr 1fr auto" autocomplete="off">
-          <div class="field">
-            <label for="c-code">Code</label>
-            <input id="c-code" class="code-input" type="text" maxlength="30" required pattern="[A-Za-z0-9\-]{3,30}" placeholder="z. B. LENNY">
-          </div>
-          <div class="field">
-            <label for="c-fuer">Für wen? <span class="hint">(nur für dich)</span></label>
-            <input id="c-fuer" type="text" maxlength="60" placeholder="z. B. Fußball-Jungs">
-          </div>
-          <div class="field" style="align-self:end">
-            <button class="btn" type="submit">Anlegen</button>
-          </div>
-        </form>
-        <button class="link-btn" id="c-zufall">Zufälligen Code vorschlagen</button>
-      </div>
-      <div class="karte">
-        <h2 style="margin-bottom:6px">Deine Codes</h2>
-        <div id="code-liste"></div>
-      </div>
-    </section>
-
     <section id="tab-freunde" hidden>
       <div class="karte">
+        <h2 style="margin-bottom:6px">Link für deine Freunde</h2>
+        <p class="hint">Wer den Link hat, kann sich mit Name und Wohnort anmelden. Schick ihn nur an Leute, die rein sollen.</p>
+        <div class="reihe">
+          <span class="gross" aria-hidden="true">🔗</span>
+          <div class="mitte"><b id="shop-link" style="overflow-wrap:anywhere"></b></div>
+          <button class="btn btn-small" id="link-teilen">Link kopieren</button>
+        </div>
+      </div>
+      <div class="karte">
         <h2 style="margin-bottom:6px">Wer ist schon drin?</h2>
-        <p class="hint">„Rauswerfen“ meldet jemanden ab. Mit einem gültigen Code kommt die Person aber wieder rein. Wer gar nicht mehr rein soll: Code löschen.</p>
+        <p class="hint">Gesperrte Freunde können nichts mehr sehen, bestellen oder schreiben, bis du sie wieder entsperrst.</p>
         <div id="freunde-liste"></div>
       </div>
     </section>

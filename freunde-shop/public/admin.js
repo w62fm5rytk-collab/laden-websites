@@ -15,7 +15,6 @@ let abos = [];
 let chatAbo = null;
 let bestellungen = [];
 let produkte = [];
-let codes = [];
 let mitglieder = [];
 let filter = "aktiv";
 let offen = null;        // offene Bestellung
@@ -82,22 +81,17 @@ function starte() {
       .sort((a, b) => (a.sort ?? 999) - (b.sort ?? 999) || String(a.name).localeCompare(b.name));
     zeichneProdukte();
   }, fehlerAbo));
-  abos.push(onSnapshot(collection(db, "codes"), (snap) => {
-    codes = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => a.id.localeCompare(b.id));
-    zeichneCodes();
-  }, fehlerAbo));
   abos.push(onSnapshot(collection(db, "mitglieder"), (snap) => {
     mitglieder = snap.docs.map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }))
       .sort((a, b) => String(a.name).localeCompare(b.name));
     zeichneFreunde();
-    zeichneCodes();
   }, fehlerAbo));
 }
 
 // ---------- Tabs ----------
 document.querySelectorAll("nav .tab").forEach((t) => t.addEventListener("click", () => {
   document.querySelectorAll("nav .tab").forEach((x) => x.setAttribute("aria-selected", x === t));
-  for (const name of ["bestellungen", "produkte", "codes", "freunde"]) $("tab-" + name).hidden = name !== t.dataset.tab;
+  for (const name of ["bestellungen", "produkte", "freunde"]) $("tab-" + name).hidden = name !== t.dataset.tab;
 }));
 document.querySelectorAll("[data-filter]").forEach((t) => t.addEventListener("click", () => {
   filter = t.dataset.filter;
@@ -122,7 +116,7 @@ function zeichneBestellungen() {
   for (const b of sichtbar) {
     liste.append(el("button", { class: "best", "aria-current": b.id === offen, onclick: () => oeffne(b.id) },
       el("div", { class: "best-kopf" },
-        el("b", {}, b.ungelesenAdmin ? el("span", { class: "punkt", title: "Neu" }) : null, b.name),
+        el("b", {}, b.ungelesenAdmin ? el("span", { class: "punkt", title: "Neu" }) : null, b.name, b.ort ? el("span", { class: "hint", text: ` · ${b.ort}` }) : null),
         statusPill(b.status)),
       el("div", { class: "best-was", text: b.positionen.map((p) => `${p.menge}× ${p.name}`).join(", ") }),
       el("div", { class: "best-was", text: `${datum(b.erstellt)} · ${preis(b.summe)}` })));
@@ -165,7 +159,7 @@ function zeichneKopf() {
     Object.entries(STATUS).map(([k, v]) => el("option", { value: k, selected: k === b.status, text: v })));
   kopf.replaceChildren(
     el("button", { class: "btn btn-ghost btn-small zurueck", onclick: schliesse }, "← Alle Bestellungen"),
-    el("div", { class: "best-kopf" }, el("h3", { text: `${b.name} · ${datum(b.erstellt)}` }), status),
+    el("div", { class: "best-kopf" }, el("h3", { text: `${b.name}${b.ort ? " aus " + b.ort : ""} · ${datum(b.erstellt)}` }), status),
     el("ul", { class: "zeilen" }, b.positionen.map((p) => el("li", {},
       el("span", {}, `${p.menge} × ${p.emoji} ${p.name}`), el("span", { text: preis(p.menge * p.preis) })))),
     el("div", { class: "summe", style: "margin:0;font-size:16px" }, el("span", { text: "Zusammen" }), el("span", { text: preis(b.summe) })),
@@ -204,23 +198,13 @@ async function loescheBestellung(b) {
 }
 
 // ---------- Produkte ----------
-const BEISPIELE = [
-  { emoji: "🍕", name: "Pizza-Gutschein", beschreibung: "Eine Pizza deiner Wahl. Ananas nur auf eigene Gefahr.", preis: 25 },
-  { emoji: "🎮", name: "Zockerabend", beschreibung: "Ein Abend Konsole, Snacks inklusive.", preis: 40 },
-  { emoji: "🍦", name: "Eis", beschreibung: "Zwei Kugeln, Sorte egal.", preis: 8 },
-  { emoji: "🦴", name: "Leckerli für Lenny", beschreibung: "Lenny freut sich. Sehr.", preis: 3 },
-  { emoji: "🚲", name: "Fahrrad-Taxi", beschreibung: "Einmal heimfahren lassen.", preis: 15 },
-  { emoji: "🎟️", name: "Kinokarte", beschreibung: "Du suchst den Film aus.", preis: 30 },
-];
-
 function zeichneProdukte() {
   const box = $("prod-liste");
   box.replaceChildren();
   if (!produkte.length) {
     box.append(el("div", { class: "leer" },
       el("span", { class: "gross", text: "📦" }),
-      el("p", { text: "Noch keine Produkte." }),
-      el("button", { class: "btn", onclick: beispieleAnlegen }, "Beispielprodukte anlegen")));
+      el("p", { text: "Noch keine Produkte. Leg oben eins an." })));
     return;
   }
   for (const p of produkte) {
@@ -233,12 +217,6 @@ function zeichneProdukte() {
         el("button", { class: "btn btn-ghost btn-small", onclick: () => updateDoc(doc(db, "produkte", p.id), { aktiv: aus }).catch(console.error) }, aus ? "Einblenden" : "Ausblenden"),
         el("button", { class: "btn btn-bad btn-small", onclick: () => confirm(`„${p.name}“ löschen?`) && deleteDoc(doc(db, "produkte", p.id)).catch(console.error) }, "Löschen"))));
   }
-}
-
-async function beispieleAnlegen() {
-  const batch = writeBatch(db);
-  BEISPIELE.forEach((p, i) => batch.set(doc(collection(db, "produkte")), { ...p, aktiv: true, sort: i }));
-  await batch.commit().catch((e) => { console.error(e); toast("Ging nicht."); });
 }
 
 function staffelText(st) {
@@ -305,61 +283,18 @@ $("prod-form").addEventListener("submit", async (ev) => {
   }
 });
 
-// ---------- Codes ----------
-function link(code) {
-  const basis = location.origin + location.pathname.replace(/admin\.html$/, "");
-  return `${basis}?code=${encodeURIComponent(code)}`;
+// ---------- Link ----------
+function shopLink() {
+  return location.origin + location.pathname.replace(/admin\.html$/, "");
 }
-
-function zeichneCodes() {
-  const box = $("code-liste");
-  box.replaceChildren();
-  if (!codes.length) {
-    box.append(el("p", { class: "hint", text: "Noch keine Codes. Leg oben einen an, sonst kommt keiner rein." }));
-    return;
-  }
-  for (const c of codes) {
-    const anzahl = mitglieder.filter((m) => m.code === c.id).length;
-    box.append(el("div", { class: "reihe" },
-      el("span", { class: "gross", "aria-hidden": "true", text: "🔑" }),
-      el("div", { class: "mitte" },
-        el("b", { text: c.id, style: "letter-spacing:.08em" }),
-        el("div", { class: "mut", text: `${c.fuer ? c.fuer + " · " : ""}${anzahl === 1 ? "1 Person drin" : anzahl + " Leute drin"}` }),
-        el("div", { class: "mut", style: "overflow-wrap:anywhere", text: link(c.id) })),
-      el("div", { class: "knopfreihe" },
-        el("button", { class: "btn btn-small", onclick: () => teilen(c.id) }, "Link kopieren"),
-        el("button", { class: "btn btn-bad btn-small", onclick: () => confirm(`Code ${c.id} löschen? Wer damit drin ist, fliegt raus.`) && deleteDoc(doc(db, "codes", c.id)).catch(console.error) }, "Löschen"))));
-  }
-}
-
-async function teilen(code) {
-  const url = link(code);
+$("shop-link").textContent = shopLink();
+$("link-teilen").addEventListener("click", async () => {
+  const url = shopLink();
   try {
     if (navigator.share && matchMedia("(pointer: coarse)").matches) await navigator.share({ title: SHOP.name, url });
     else { await navigator.clipboard.writeText(url); toast("Link kopiert!"); }
   } catch (e) {
     if (e.name !== "AbortError") prompt("Link zum Kopieren:", url);
-  }
-}
-
-$("c-zufall").addEventListener("click", () => {
-  const z = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  const arr = crypto.getRandomValues(new Uint32Array(6));
-  $("c-code").value = Array.from(arr, (n) => z[n % z.length]).join("");
-});
-
-$("code-form").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const code = $("c-code").value.trim().toUpperCase();
-  if (!/^[A-Z0-9-]{3,30}$/.test(code)) return toast("Nur Buchstaben, Zahlen und -, mindestens 3 Zeichen.");
-  if (codes.find((c) => c.id === code)) return toast("Den Code gibt es schon.");
-  try {
-    await setDoc(doc(db, "codes", code), { fuer: $("c-fuer").value.trim(), erstellt: serverTimestamp() });
-    $("code-form").reset();
-    toast("Code angelegt!");
-  } catch (e) {
-    console.error(e);
-    toast("Anlegen ging nicht.");
   }
 });
 
@@ -368,16 +303,21 @@ function zeichneFreunde() {
   const box = $("freunde-liste");
   box.replaceChildren();
   if (!mitglieder.length) {
-    box.append(el("p", { class: "hint", text: "Noch niemand. Schick deinen Freunden einen Link aus „Codes & Links“." }));
+    box.append(el("p", { class: "hint", text: "Noch niemand. Schick deinen Freunden den Link von oben." }));
     return;
   }
   for (const m of mitglieder) {
     const anzahl = bestellungen.filter((b) => b.uid === m.id).length;
-    box.append(el("div", { class: "reihe" },
-      el("span", { class: "gross", "aria-hidden": "true", text: "🙂" }),
+    const zu = m.gesperrt === true;
+    box.append(el("div", { class: `reihe${zu ? " aus" : ""}` },
+      el("span", { class: "gross", "aria-hidden": "true", text: zu ? "🚫" : "🙂" }),
       el("div", { class: "mitte" }, el("b", { text: m.name }),
-        el("div", { class: "mut", text: `Code ${m.code} · dabei seit ${datum(m.erstellt)} · ${anzahl === 1 ? "1 Bestellung" : anzahl + " Bestellungen"}` })),
-      el("button", { class: "btn btn-bad btn-small", onclick: () => confirm(`${m.name} rauswerfen?`) && deleteDoc(doc(db, "mitglieder", m.id)).catch(console.error) }, "Rauswerfen")));
+        el("div", { class: "mut", text: `${m.ort || "?"} · dabei seit ${datum(m.erstellt)} · ${anzahl === 1 ? "1 Bestellung" : anzahl + " Bestellungen"}${zu ? " · gesperrt" : ""}` })),
+      el("button", {
+        class: zu ? "btn btn-ghost btn-small" : "btn btn-bad btn-small",
+        onclick: () => (zu || confirm(`${m.name} sperren?`)) &&
+          updateDoc(doc(db, "mitglieder", m.id), { gesperrt: !zu }).catch((e) => { console.error(e); toast("Ging nicht."); }),
+      }, zu ? "Entsperren" : "Sperren")));
   }
 }
 

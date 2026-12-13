@@ -1,0 +1,96 @@
+// Gemeinsame Einrichtung für Shop und Chef-Seite.
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import { getAuth, connectAuthEmulator } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import { getFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+// Name des Ladens und der Spielwährung: hier ändern, wirkt überall.
+export const SHOP = {
+  name: "Lennys Laden",
+  waehrung: "Taler",
+};
+
+// Web-Konfiguration aus der Firebase-Konsole. Das ist kein Passwort:
+// geschützt werden die Daten durch firestore.rules.
+const firebaseConfig = {
+  apiKey: "AIzaSyAxcelqd3-rfACMtljBIkYYdQI5o8agYjE",
+  authDomain: "website-9663a.firebaseapp.com",
+  projectId: "website-9663a",
+  storageBucket: "website-9663a.firebasestorage.app",
+  messagingSenderId: "472814985639",
+  appId: "1:472814985639:web:0d7dc28bdb8cef3746d682",
+};
+
+export const app = initializeApp(firebaseConfig);
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+
+// Lokaler Test mit den Firebase-Emulatoren: Seite mit ?emulator öffnen.
+const local = ["localhost", "127.0.0.1"].includes(location.hostname);
+if (local && new URLSearchParams(location.search).has("emulator")) {
+  connectAuthEmulator(auth, "http://127.0.0.1:9099", { disableWarnings: true });
+  connectFirestoreEmulator(db, "127.0.0.1", 8080);
+}
+
+// Kleine Helfer für beide Seiten.
+export function el(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === "class") e.className = v;
+    else if (k === "text") e.textContent = v;
+    else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid == null || kid === false) continue;
+    e.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return e;
+}
+
+export function preis(n) {
+  return `${Number(n).toLocaleString("de-DE")} ${SHOP.waehrung}`;
+}
+
+export function datum(ts) {
+  if (!ts) return "gerade eben";
+  const d = ts.toDate ? ts.toDate() : new Date(ts);
+  const heute = new Date();
+  const zeit = d.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+  if (d.toDateString() === heute.toDateString()) return `heute, ${zeit}`;
+  return `${d.toLocaleDateString("de-DE", { day: "numeric", month: "short" })}, ${zeit}`;
+}
+
+export const STATUS = {
+  "offen": "Neu",
+  "in-arbeit": "In Arbeit",
+  "fertig": "Fertig",
+  "abgelehnt": "Abgelehnt",
+};
+
+export function statusPill(status) {
+  return el("span", { class: `pill pill-${status}`, text: STATUS[status] || status });
+}
+
+export function zuwenig(err) {
+  return err && (err.code === "permission-denied" || err.code === "unauthenticated");
+}
+
+// Chatverlauf zeichnen. "ich" ist "kunde" oder "admin".
+export function zeichneChat(box, docs, ich) {
+  const unten = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  box.replaceChildren();
+  if (!docs.length) {
+    box.append(el("p", { class: "chat-leer", text: "Noch keine Nachrichten. Schreib die erste!" }));
+  }
+  for (const d of docs) {
+    const m = d.data({ serverTimestamps: "estimate" });
+    box.append(el("div", { class: `msg ${m.von === ich ? "msg-ich" : "msg-du"}` },
+      el("div", { class: "msg-text", text: m.text }),
+      el("div", { class: "msg-zeit", text: datum(m.zeit) })));
+  }
+  if (unten || box.dataset.erst !== "1") {
+    box.scrollTop = box.scrollHeight;
+    box.dataset.erst = "1";
+  }
+}

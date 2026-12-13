@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lennys Laden</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐶</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="laden-wird-geladen" class="login"><p class="hint">Einen Moment …</p></div>
+
+<!-- Eingang -->
+<section id="login" class="login" hidden>
+  <div class="login-card">
+    <span class="logo-hund" aria-hidden="true">🐶</span>
+    <h1 class="shopname">Lennys Laden</h1>
+    <p class="hint">Nur für Freunde. Mit deinem Code kommst du rein.</p>
+    <form id="login-form" autocomplete="off">
+      <div class="field">
+        <label for="login-name">Dein Name</label>
+        <input id="login-name" type="text" maxlength="40" required placeholder="z. B. Lisa">
+      </div>
+      <div class="field">
+        <label for="login-code">Code</label>
+        <input id="login-code" class="code-input" type="text" maxlength="30" required placeholder="CODE">
+      </div>
+      <button class="btn" type="submit">Rein in den Laden 🐾</button>
+      <p id="login-fehler" class="fehler" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<!-- Laden -->
+<div id="app" hidden>
+  <header class="top">
+    <div class="wrap">
+      <div class="brand"><span aria-hidden="true">🐶</span><span class="shopname">Lennys Laden</span></div>
+      <nav class="tabs" role="tablist">
+        <button class="tab" role="tab" data-tab="shop" aria-selected="true">Laden</button>
+        <button class="tab" role="tab" data-tab="meine" aria-selected="false">Meine Bestellungen<span id="badge-meine" class="badge" hidden></span></button>
+      </nav>
+      <span class="wer">Hallo, <b id="wer-name"></b> · <button class="link-btn" id="name-aendern">Name ändern</button></span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="tab-shop">
+      <div class="intro">
+        <h2>Was darf's sein?</h2>
+        <p>Such dir aus, was du willst, und schick die Bestellung ab. Bezahlt wird mit Spielgeld.</p>
+      </div>
+      <div id="produkte" class="grid"></div>
+    </section>
+
+    <section id="tab-meine" hidden>
+      <div class="split" id="meine-split">
+        <div class="liste" id="meine-liste"></div>
+        <div class="detail" id="meine-detail"></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="korb-bar" id="korb-bar" hidden>
+    <span><b id="korb-anzahl"></b> · <span id="korb-summe"></span></span>
+    <button class="btn" id="korb-oeffnen">Ansehen &amp; bestellen</button>
+  </div>
+</div>
+
+<dialog id="korb-dialog">
+  <div class="dlg-kopf">
+    <h2>Dein Korb</h2>
+    <button class="icon-btn" id="korb-zu" aria-label="Schließen">×</button>
+  </div>
+  <div class="dlg-inhalt">
+    <ul class="zeilen" id="korb-zeilen"></ul>
+    <div class="summe"><span>Zusammen</span><span id="korb-summe2"></span></div>
+    <div class="field">
+      <label for="korb-notiz">Nachricht an den Laden <span class="hint">(freiwillig)</span></label>
+      <textarea id="korb-notiz" maxlength="1000" placeholder="z. B. Bitte bis Samstag!"></textarea>
+    </div>
+    <button class="btn" id="korb-senden" style="width:100%">Bestellung abschicken</button>
+    <p id="korb-fehler" class="fehler" role="alert"></p>
+  </div>
+</dialog>
+
+<script type="module" src="shop.js"></script>
+</body>
+</html>

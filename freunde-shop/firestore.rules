@@ -1,0 +1,116 @@
+rules_version = '2';
+
+// Regeln für den Freunde-Shop.
+// - Chefs stehen in /admins/{uid} (nur über die Firebase-Konsole änderbar).
+// - Freunde kommen mit einem Code aus /codes rein und stehen dann in /mitglieder/{uid}.
+// - Wird ein Code gelöscht, verlieren alle Freunde mit diesem Code den Zugang.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    function memberPath() {
+      return /databases/$(database)/documents/mitglieder/$(request.auth.uid);
+    }
+
+    function isMember() {
+      return signedIn()
+        && exists(memberPath())
+        && exists(/databases/$(database)/documents/codes/$(get(memberPath()).data.code));
+    }
+
+    function validName(n) {
+      return n is string && n.size() > 0 && n.size() <= 40;
+    }
+
+    function validCode(c) {
+      return c is string
+        && c.matches('^[A-Z0-9-]{3,30}$')
+        && exists(/databases/$(database)/documents/codes/$(c));
+    }
+
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /codes/{code} {
+      allow read, write: if isAdmin();
+    }
+
+    match /mitglieder/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'code', 'erstellt'])
+        && validName(request.resource.data.name)
+        && validCode(request.resource.data.code)
+        && request.resource.data.erstellt == request.time;
+      allow update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'code'])
+        && validName(request.resource.data.name)
+        && validCode(request.resource.data.code);
+      allow delete: if isAdmin();
+    }
+
+    match /produkte/{id} {
+      allow read: if isMember() || isAdmin();
+      allow write: if isAdmin();
+    }
+
+    match /bestellungen/{id} {
+      function own() {
+        return isMember() && resource.data.uid == request.auth.uid;
+      }
+
+      allow read: if isAdmin() || own();
+
+      allow create: if isMember()
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'positionen', 'summe', 'notiz', 'status',
+             'erstellt', 'letzteNachricht', 'ungelesenAdmin', 'ungelesenKunde'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.name == get(memberPath()).data.name
+        && request.resource.data.status == 'offen'
+        && request.resource.data.positionen is list
+        && request.resource.data.positionen.size() > 0
+        && request.resource.data.positionen.size() <= 50
+        && request.resource.data.summe is number
+        && request.resource.data.notiz is string
+        && request.resource.data.notiz.size() <= 1000
+        && request.resource.data.erstellt == request.time;
+
+      allow update: if isAdmin()
+        || (own() && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['letzteNachricht', 'ungelesenAdmin', 'ungelesenKunde']));
+
+      allow delete: if isAdmin();
+
+      match /nachrichten/{mid} {
+        function ownOrder() {
+          return isMember()
+            && get(/databases/$(database)/documents/bestellungen/$(id)).data.uid == request.auth.uid;
+        }
+
+        allow read: if isAdmin() || ownOrder();
+
+        allow create: if request.resource.data.keys().hasOnly(['von', 'uid', 'text', 'zeit'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 1000
+          && request.resource.data.zeit == request.time
+          && ((isAdmin() && request.resource.data.von == 'admin')
+              || (ownOrder() && request.resource.data.von == 'kunde'));
+
+        allow update: if false;
+        allow delete: if isAdmin();
+      }
+    }
+  }
+}

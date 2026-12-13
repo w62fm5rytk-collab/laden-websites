@@ -63,6 +63,15 @@ export function stueckpreis(p, menge) {
   return best;
 }
 
+export function euro(n) {
+  return Number(n).toLocaleString("de-DE", { style: "currency", currency: "EUR", minimumFractionDigits: 0, maximumFractionDigits: 2 });
+}
+
+// Ersparnis gegenüber dem Normalpreis im echten Laden (1 Taler = 1 €)
+export function ersparnis(positionen) {
+  return (positionen || []).reduce((s, p) => s + Math.max(0, (p.normalpreis || 0) - (p.preis || 0)) * (p.menge || 0), 0);
+}
+
 export function datum(ts) {
   if (!ts) return "gerade eben";
   const d = ts.toDate ? ts.toDate() : new Date(ts);

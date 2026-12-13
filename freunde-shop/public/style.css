@@ -119,6 +119,14 @@ main { padding-block: 22px 120px; }
 .prod-emoji img { height: 176px; width: auto; display: block; filter: drop-shadow(0 4px 6px #0002); }
 .reihe .gross img { height: 34px; width: auto; display: block; margin: 0 auto; }
 .prod p { color: var(--mut); font-size: 14px; flex: 1; }
+.spar { color: var(--ok); font-weight: 800; }
+.spar-zeile { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 10px; font-size: 14px; color: var(--mut); }
+.spar-banner {
+  display: flex; align-items: baseline; justify-content: center; gap: 8px; flex-wrap: wrap;
+  background: var(--ok-soft); color: var(--ok); border-radius: var(--r); padding: 14px 18px; margin-bottom: 16px; text-align: center;
+}
+.spar-banner b { font-family: "Fredoka", system-ui, sans-serif; font-size: 30px; line-height: 1; }
+.spar-banner-text { font-weight: 800; }
 .staffel { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .staffel-titel { font-size: 12px; font-weight: 800; color: var(--ok); width: 100%; }
 .chip {
@@ -159,6 +167,7 @@ dialog::backdrop { background: #0007; }
 .dlg-inhalt { padding: 16px 22px 22px; }
 .zeilen { list-style: none; margin: 0 0 14px; padding: 0; }
 .zeilen li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.zeilen li > span:last-child { white-space: nowrap; }
 .summe { display: flex; justify-content: space-between; font-weight: 800; font-size: 18px; margin: 4px 0 16px; }
 
 /* Bestellungen + Chat */

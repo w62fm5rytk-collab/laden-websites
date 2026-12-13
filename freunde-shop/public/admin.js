@@ -1,4 +1,4 @@
-import { auth, db, SHOP, el, preis, datum, statusPill, STATUS, zuwenig, zeichneChat } from "./firebase-init.js";
+import { auth, db, SHOP, el, preis, euro, ersparnis, datum, statusPill, STATUS, zuwenig, zeichneChat } from "./firebase-init.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, query, orderBy, onSnapshot, serverTimestamp, writeBatch, getDocs,
@@ -163,6 +163,7 @@ function zeichneKopf() {
     el("ul", { class: "zeilen" }, b.positionen.map((p) => el("li", {},
       el("span", {}, `${p.menge} × ${p.emoji} ${p.name}`), el("span", { text: preis(p.menge * p.preis) })))),
     el("div", { class: "summe", style: "margin:0;font-size:16px" }, el("span", { text: "Zusammen" }), el("span", { text: preis(b.summe) })),
+    ersparnis(b.positionen) > 0 ? el("div", { class: "summe spar", style: "margin:0;font-size:16px" }, el("span", { text: "Kunde spart" }), el("span", { text: euro(ersparnis(b.positionen)) })) : null,
     b.notiz ? el("div", { class: "notiz", text: `Nachricht: ${b.notiz}` }) : null,
     el("div", { class: "knopfreihe" },
       el("button", { class: "btn btn-bad btn-small", onclick: () => loescheBestellung(b) }, "Bestellung löschen")));
@@ -211,7 +212,7 @@ function zeichneProdukte() {
     const aus = p.aktiv === false;
     box.append(el("div", { class: `reihe${aus ? " aus" : ""}` },
       el("span", { class: "gross", "aria-hidden": "true" }, p.bild ? el("img", { src: p.bild, alt: "" }) : (p.emoji || "🎁")),
-      el("div", { class: "mitte" }, el("b", { text: p.name }), el("div", { class: "mut", text: `${preis(p.preis || 0)}${staffelText(p.staffel) ? " · Rabatt " + staffelText(p.staffel) : ""}${p.beschreibung ? " · " + p.beschreibung : ""}${aus ? " · ausgeblendet" : ""}` })),
+      el("div", { class: "mitte" }, el("b", { text: p.name }), el("div", { class: "mut", text: `${preis(p.preis || 0)}${p.normalpreis ? " · normal " + euro(p.normalpreis) : ""}${staffelText(p.staffel) ? " · Rabatt " + staffelText(p.staffel) : ""}${p.beschreibung ? " · " + p.beschreibung : ""}${aus ? " · ausgeblendet" : ""}` })),
       el("div", { class: "knopfreihe" },
         el("button", { class: "btn btn-ghost btn-small", onclick: () => bearbeiten(p) }, "Bearbeiten"),
         el("button", { class: "btn btn-ghost btn-small", onclick: () => updateDoc(doc(db, "produkte", p.id), { aktiv: aus }).catch(console.error) }, aus ? "Einblenden" : "Ausblenden"),
@@ -243,6 +244,7 @@ function bearbeiten(p) {
   $("p-beschreibung").value = p.beschreibung || "";
   $("p-bild").value = p.bild || "";
   $("p-staffel").value = staffelText(p.staffel);
+  $("p-normal").value = p.normalpreis || "";
   $("prod-titel").textContent = "Produkt bearbeiten";
   $("p-speichern").textContent = "Speichern";
   $("p-abbrechen").hidden = false;
@@ -268,6 +270,7 @@ $("prod-form").addEventListener("submit", async (ev) => {
     beschreibung: $("p-beschreibung").value.trim(),
     bild: $("p-bild").value.trim(),
     staffel: staffelLesen($("p-staffel").value),
+    normalpreis: Math.max(0, Math.round((Number($("p-normal").value) || 0) * 100) / 100),
   };
   if (!daten.staffel) return toast("Mengenrabatt bitte so schreiben: 10=6, 20=5");
   if (!daten.name) return;

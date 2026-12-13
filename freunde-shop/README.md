@@ -1,4 +1,4 @@
-# Lennys Laden – Spiel-Shop für Freunde
+# Der Laden – Spiel-Shop für Freunde
 
 Ein Laden nur zum Spaß: Freunde melden sich mit Name und Wohnort an, bestellen mit Spielgeld (Taler),
 und du chattest mit ihnen über jede Bestellung.

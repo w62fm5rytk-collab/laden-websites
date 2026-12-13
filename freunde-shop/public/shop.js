@@ -30,7 +30,10 @@ function stoppeAlles() {
 }
 
 // ---------- Anmeldung ----------
+let anmeldungLaeuft = false;
+
 onAuthStateChanged(auth, async (user) => {
+  if (anmeldungLaeuft) return;
   if (!user) return zeige("login");
   try {
     const snap = await getDoc(doc(db, "mitglieder", user.uid));
@@ -56,13 +59,19 @@ $("login-form").addEventListener("submit", async (ev) => {
   if (!name || !ort) return;
   const knopf = ev.submitter;
   knopf.disabled = true;
+  anmeldungLaeuft = true;
   try {
+    const schonDa = !!auth.currentUser;
     const user = auth.currentUser || (await signInAnonymously(auth)).user;
     const ref = doc(db, "mitglieder", user.uid);
-    const alt = await getDoc(ref);
-    if (alt.exists() && alt.data().gesperrt) return gesperrt();
-    if (alt.exists()) await updateDoc(ref, { name, ort });
-    else await setDoc(ref, { name, ort, erstellt: serverTimestamp() });
+    if (!schonDa) {
+      await setDoc(ref, { name, ort, erstellt: serverTimestamp() });
+    } else {
+      const alt = await getDoc(ref);
+      if (alt.exists() && alt.data().gesperrt) return gesperrt();
+      if (alt.exists()) await updateDoc(ref, { name, ort });
+      else await setDoc(ref, { name, ort, erstellt: serverTimestamp() });
+    }
     ich = { uid: user.uid, name, ort };
     betreteLaden();
   } catch (e) {
@@ -70,6 +79,7 @@ $("login-form").addEventListener("submit", async (ev) => {
     fehler.textContent = "Das hat nicht geklappt. Versuch es gleich nochmal.";
   } finally {
     knopf.disabled = false;
+    anmeldungLaeuft = false;
   }
 });
 
@@ -92,6 +102,10 @@ function betreteLaden() {
   $("wer-ort").textContent = ich.ort;
   korb = JSON.parse(localStorage.getItem("korb-" + ich.uid) || "{}");
   zeige("app");
+  $("produkte").replaceChildren(el("div", { class: "leer", style: "grid-column:1/-1" }, "Lade die Regale …"));
+  let geladen = false;
+  const uhr = setTimeout(() => { if (!geladen) ladeFehler("Die Verbindung hängt."); }, 12000);
+  abos.push(() => clearTimeout(uhr));
 
   // Sperre sofort mitbekommen
   abos.push(onSnapshot(doc(db, "mitglieder", ich.uid), (snap) => {
@@ -99,6 +113,7 @@ function betreteLaden() {
   }, (e) => console.error(e)));
 
   abos.push(onSnapshot(collection(db, "produkte"), (snap) => {
+    geladen = true;
     produkte = snap.docs
       .map((d) => ({ id: d.id, ...d.data() }))
       .filter((p) => p.aktiv !== false)
@@ -106,14 +121,22 @@ function betreteLaden() {
     for (const id of Object.keys(korb)) if (!produkte.find((p) => p.id === id)) delete korb[id];
     zeichneProdukte();
     zeichneKorb();
-  }, (e) => (zuwenig(e) ? gesperrt() : console.error(e))));
+  }, (e) => { geladen = true; console.error(e); zuwenig(e) ? gesperrt() : ladeFehler(e.code || e.message); }));
 
   abos.push(onSnapshot(query(collection(db, "bestellungen"), where("uid", "==", ich.uid)), (snap) => {
     bestellungen = snap.docs
-      .map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }) }))
+      .map((d) => ({ id: d.id, ...d.data({ serverTimestamps: "estimate" }), _wartet: d.metadata.hasPendingWrites }))
       .sort((a, b) => (b.erstellt?.toMillis?.() ?? 0) - (a.erstellt?.toMillis?.() ?? 0));
     zeichneBestellungen();
   }, (e) => (zuwenig(e) ? gesperrt() : console.error(e))));
+}
+
+function ladeFehler(grund) {
+  $("produkte").replaceChildren(el("div", { class: "leer", style: "grid-column:1/-1" },
+    el("span", { class: "gross", text: "😕" }),
+    el("p", { text: "Die Regale laden gerade nicht." }),
+    el("p", { class: "hint", text: `(${grund})` }),
+    el("button", { class: "btn", onclick: () => location.reload() }, "Neu laden")));
 }
 
 function zeichneProdukte() {
@@ -121,7 +144,7 @@ function zeichneProdukte() {
   box.replaceChildren();
   if (!produkte.length) {
     box.append(el("div", { class: "leer", style: "grid-column:1/-1" },
-      el("span", { class: "gross", text: "🐕" }),
+      el("span", { class: "gross", text: "📦" }),
       "Die Regale sind noch leer. Schau bald wieder vorbei!"));
     return;
   }
@@ -255,7 +278,11 @@ function zeichneBestellungen() {
       el("div", { class: "best-was", text: b.positionen.map((p) => `${p.menge}× ${p.name}`).join(", ") })));
   }
   if (offeneBestellung) zeichneDetailKopf();
-  else if (window.matchMedia("(min-width: 761px)").matches) oeffneBestellung(bestellungen[0].id);
+  else if (window.matchMedia("(min-width: 761px)").matches) {
+    // Nur Bestellungen öffnen, die schon gespeichert sind, sonst lehnt die Datenbank den Chat ab.
+    const erste = bestellungen.find((b) => !b._wartet);
+    if (erste) oeffneBestellung(erste.id);
+  }
 }
 
 function oeffneBestellung(id) {
@@ -270,10 +297,18 @@ function oeffneBestellung(id) {
   zeichneDetailKopf();
   zeichneBestellungen();
 
+  hoereChat(id, chat, 0);
+}
+
+function hoereChat(id, chat, versuch) {
   if (chatAbo) chatAbo();
   chatAbo = onSnapshot(query(collection(db, "bestellungen", id, "nachrichten"), orderBy("zeit")),
     (snap) => zeichneChat(chat, snap.docs, "kunde"),
-    (e) => console.error(e));
+    (e) => {
+      console.warn("Chat:", e.code);
+      if (versuch < 5 && offeneBestellung === id) setTimeout(() => offeneBestellung === id && hoereChat(id, chat, versuch + 1), 1000 * (versuch + 1));
+      else chat.replaceChildren(el("p", { class: "chat-leer", text: "Chat lädt gerade nicht. Bitte Seite neu laden." }));
+    });
 }
 
 function zeichneDetailKopf() {

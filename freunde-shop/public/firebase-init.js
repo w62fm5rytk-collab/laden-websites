@@ -1,11 +1,11 @@
 // Gemeinsame Einrichtung für Shop und Chef-Seite.
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
 import { getAuth, connectAuthEmulator } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
-import { getFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import { initializeFirestore, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
 
 // Name des Ladens und der Spielwährung: hier ändern, wirkt überall.
 export const SHOP = {
-  name: "Lennys Laden",
+  name: "Der Laden",
   waehrung: "Taler",
 };
 
@@ -20,9 +20,13 @@ const firebaseConfig = {
   appId: "1:472814985639:web:0d7dc28bdb8cef3746d682",
 };
 
-export const app = initializeApp(firebaseConfig);
+// Laden und Chef-Seite bekommen getrennte Anmeldungen, damit sich beide
+// im selben Browser nicht gegenseitig abmelden.
+const istChefSeite = /admin\.html$/.test(location.pathname);
+export const app = istChefSeite ? initializeApp(firebaseConfig) : initializeApp(firebaseConfig, "laden");
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+// Long-Polling statt Streaming: läuft zuverlässiger in Safari und In-App-Browsern (z. B. Google-App).
+export const db = initializeFirestore(app, { experimentalForceLongPolling: true });
 
 // Lokaler Test mit den Firebase-Emulatoren: Seite mit ?emulator öffnen.
 const local = ["localhost", "127.0.0.1"].includes(location.hostname);

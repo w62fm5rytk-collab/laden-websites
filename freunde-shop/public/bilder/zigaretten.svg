@@ -1,64 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 8 256 342" width="384" height="504" role="img" aria-label="Zigarettenschachtel Maldoro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 8 256 342" width="384" height="513" role="img" aria-label="Zigarettenschachtel Maldoro">
   <defs>
     <linearGradient id="rotV" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#e2262b"/><stop offset=".55" stop-color="#d11d22"/><stop offset="1" stop-color="#b8161b"/>
+      <stop offset="0" stop-color="#e3242a"/><stop offset=".55" stop-color="#d41d23"/><stop offset="1" stop-color="#bd161c"/>
     </linearGradient>
     <linearGradient id="weissV" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e9e9"/>
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ececec"/>
     </linearGradient>
     <linearGradient id="rotS" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a51217"/><stop offset="1" stop-color="#c01a1f"/>
+      <stop offset="0" stop-color="#b3141a"/><stop offset="1" stop-color="#c91b21"/>
     </linearGradient>
     <linearGradient id="weissS" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#d9d9d9"/><stop offset="1" stop-color="#efefef"/>
-    </linearGradient>
-    <linearGradient id="deckel" x1="0" y1="1" x2="0.25" y2="0">
-      <stop offset="0" stop-color="#e8393e"/><stop offset=".6" stop-color="#d42328"/><stop offset="1" stop-color="#bf1a1f"/>
+      <stop offset="0" stop-color="#e2e2e2"/><stop offset="1" stop-color="#f5f5f5"/>
     </linearGradient>
     <linearGradient id="deckelLicht" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".5" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="lidFront" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/>
-      <stop offset="1" stop-color="#000" stop-opacity=".08"/>
+      <stop offset="0" stop-color="#fff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="glanz" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
-      <stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/>
+      <stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/>
+      <stop offset=".75" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".06"/>
     </linearGradient>
     <linearGradient id="nameHell" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset="1" stop-color="#ffd6d6" stop-opacity=".75"/>
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".6" stop-color="#ffe3e3" stop-opacity=".8"/><stop offset="1" stop-color="#ffb3b3" stop-opacity=".6"/>
     </linearGradient>
     <linearGradient id="nameRot" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#e2262b"/><stop offset="1" stop-color="#f4a3a5"/>
+      <stop offset="0" stop-color="#d81f25"/><stop offset=".55" stop-color="#ee7b7f"/><stop offset="1" stop-color="#f7c9ca"/>
     </linearGradient>
     <radialGradient id="schatten" cx=".5" cy=".5" r=".5">
-      <stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
     </radialGradient>
-    <filter id="weich" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.4"/></filter>
-    <filter id="sehrweich" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3"/></filter>
-    <clipPath id="dach"><polygon points="30,273 122,244 214,273 214,330 30,330"/></clipPath>
+    <radialGradient id="kopf" cx=".75" cy=".45" r=".7">
+      <stop offset="0" stop-color="#3a2a22"/><stop offset=".5" stop-color="#1c1411"/><stop offset="1" stop-color="#0d0d0d"/>
+    </radialGradient>
+    <radialGradient id="haar" cx=".4" cy=".3" r=".7">
+      <stop offset="0" stop-color="#5a3a26"/><stop offset=".6" stop-color="#2a1a12"/><stop offset="1" stop-color="#0d0d0d" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="weich" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <filter id="sehrweich" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="haarweich" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2"/></filter>
     <clipPath id="front"><rect x="30" y="44" width="184" height="286"/></clipPath>
+    <clipPath id="foto"><rect x="30" y="134" width="184" height="102"/></clipPath>
+    <clipPath id="dach"><polygon points="30,273 107,246 214,282 214,330 30,330"/></clipPath>
   </defs>
 
   <!-- Schatten -->
-  <ellipse cx="145" cy="334" rx="124" ry="10" fill="url(#schatten)"/>
+  <ellipse cx="145" cy="335" rx="124" ry="9" fill="url(#schatten)"/>
 
-  <!-- Deckel oben (Oberseite der Klappe) -->
+  <!-- Deckel oben -->
   <g transform="matrix(1,0,1.75,-1,30,44)">
     <rect x="0" y="0" width="184" height="24" fill="url(#rotV)"/>
-    <polygon points="127,0 184,0 184,24 20,24" fill="url(#weissV)"/>
-    <clipPath id="deckelWeiss"><polygon points="127,0 184,0 184,24 20,24"/></clipPath>
+    <polygon points="118,0 184,0 184,24 14,24" fill="url(#weissV)"/>
+    <clipPath id="deckelWeiss"><polygon points="118,0 184,0 184,24 14,24"/></clipPath>
     <clipPath id="deckelGanz"><rect x="0" y="0" width="184" height="24"/></clipPath>
-    <!-- Schriftzug auf dem Kopf -->
     <g clip-path="url(#deckelGanz)"><g transform="matrix(-1,0,0,1,184,0)">
-      <text x="12" y="-4" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#ffd9d9" opacity=".35" textLength="160" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
+      <text x="12" y="-3" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#ffd9d9" opacity=".3" textLength="150" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
     </g></g>
-    <g clip-path="url(#deckelWeiss)">
-      <g transform="matrix(-1,0,0,1,184,0)">
-        <text x="12" y="-4" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#e2262b" opacity=".55" textLength="160" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
-      </g>
-    </g>
+    <g clip-path="url(#deckelWeiss)"><g transform="matrix(-1,0,0,1,184,0)">
+      <text x="12" y="-3" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#d81f25" opacity=".45" textLength="150" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
+    </g></g>
     <rect x="0" y="0" width="184" height="24" fill="url(#deckelLicht)"/>
   </g>
   <polygon points="30,44 72,20 256,20 214,44" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".6" stroke-linejoin="round"/>
@@ -68,74 +66,106 @@
     <rect x="30" y="44" width="184" height="286" fill="url(#rotV)"/>
 
     <!-- Warnhinweis -->
-    <rect x="30" y="52" width="184" height="184" fill="#0d0d0d"/>
-    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#fff" font-size="20">
-      <tspan x="38" y="80" textLength="150" lengthAdjust="spacingAndGlyphs">Spielen erhöht das</tspan>
-      <tspan x="38" y="103" textLength="168" lengthAdjust="spacingAndGlyphs">Risiko, Spaß zu haben</tspan>
+    <rect x="30" y="50" width="184" height="186" fill="#0b0b0b"/>
+    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#fff" font-size="21">
+      <tspan x="37" y="79" textLength="160" lengthAdjust="spacingAndGlyphs">Rauchen erhöht das</tspan>
+      <tspan x="37" y="103" textLength="150" lengthAdjust="spacingAndGlyphs">Risiko zu erblinden</tspan>
     </text>
-    <rect x="34" y="112" width="176" height="21" fill="#f7d417"/>
-    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#111" font-size="7.4">
-      <tspan x="37" y="120.5" textLength="120" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Der Laden hilft:</tspan>
-      <tspan x="37" y="129.5" textLength="168" lengthAdjust="spacingAndGlyphs">Ab 10 Stück wird’s billiger (kostenfrei), nur mit Spielgeld</tspan>
+    <rect x="34" y="110" width="176" height="22" fill="#f7d417"/>
+    <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#111" font-size="7">
+      <tspan x="37" y="118.8" textLength="98" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Die BZgA hilft:</tspan>
+      <tspan x="37" y="128" textLength="168" lengthAdjust="spacingAndGlyphs">Tel.: 0800 8 313131 (kostenfrei), www.rauchfrei-info.de</tspan>
     </text>
-    <!-- Rauch -->
-    <g fill="none" stroke="#e8e2dc" stroke-linecap="round">
-      <path d="M126 236 C 116 216, 142 202, 130 184 C 120 168, 148 160, 140 146" stroke-width="9" opacity=".12" filter="url(#sehrweich)"/>
-      <path d="M128 236 C 120 220, 140 208, 132 192 C 124 176, 150 170, 152 158 C 154 148, 170 150, 178 156" stroke-width="2.6" opacity=".45" filter="url(#weich)"/>
-      <path d="M132 236 C 138 222, 122 210, 136 198 C 150 186, 138 176, 156 170 C 170 166, 174 176, 190 168" stroke-width="1.6" opacity=".5" filter="url(#weich)"/>
-      <path d="M124 236 C 112 222, 120 204, 108 192 C 96 180, 106 166, 94 160" stroke-width="2.2" opacity=".3" filter="url(#weich)"/>
-      <path d="M150 196 C 162 188, 170 196, 180 184 C 188 174, 198 180, 206 172" stroke-width="5" opacity=".1" filter="url(#sehrweich)"/>
+
+    <!-- Bild: Gesicht im Profil mit Rauch -->
+    <g clip-path="url(#foto)">
+      <rect x="30" y="134" width="184" height="102" fill="#080808"/>
+      <!-- Gesicht im Profil (nach rechts) -->
+      <path d="M96 236 C 90 214, 92 190, 102 172 C 108 160, 118 152, 128 150
+               C 134 154, 138 162, 141 171 C 142 175, 140 178, 141 181
+               C 143 185, 146 189, 150 194 C 154 198, 157 200, 155 202
+               C 153 204, 149 203, 148 204 C 150 206, 151 208, 148 210
+               C 146 211, 145 212, 148 214 C 150 216, 148 219, 146 221
+               C 144 225, 141 229, 136 231 C 130 233, 126 235, 124 236 Z" fill="url(#kopf)"/>
+      <!-- Hautlicht entlang des Profils -->
+      <path d="M128 150 C 134 154, 138 162, 141 171 C 142 175, 140 178, 141 181 C 143 185, 146 189, 150 194 C 154 198, 157 200, 155 202 C 153 204, 149 203, 148 204 C 150 206, 151 208, 148 210 C 146 211, 145 212, 148 214 C 150 216, 148 219, 146 221 C 144 225, 141 229, 136 231"
+            fill="none" stroke="#c98563" stroke-width="5" opacity=".5" filter="url(#sehrweich)"/>
+      <path d="M128 150 C 134 154, 138 162, 141 171 C 142 175, 140 178, 141 181 C 143 185, 146 189, 150 194 C 154 198, 157 200, 155 202 C 153 204, 149 203, 148 204 C 150 206, 151 208, 148 210 C 146 211, 145 212, 148 214 C 150 216, 148 219, 146 221 C 144 225, 141 229, 136 231"
+            fill="none" stroke="#f0bf9c" stroke-width="1.1" opacity=".75" filter="url(#weich)"/>
+      <!-- Wange und Ohr angedeutet -->
+      <ellipse cx="126" cy="196" rx="11" ry="16" fill="#4a3228" opacity=".35" filter="url(#sehrweich)"/>
+      <!-- Haare oben links, glänzend -->
+      <path d="M30 134 L140 134 C 138 146, 132 150, 126 152 C 112 156, 104 166, 98 180 C 92 192, 70 196, 30 200 Z" fill="#160e0a"/>
+      <g fill="none" stroke-linecap="round" filter="url(#weich)">
+        <path d="M34 146 C 66 136, 104 136, 132 146" stroke="#8a5536" stroke-width="1.6" opacity=".6"/>
+        <path d="M30 156 C 62 146, 98 146, 124 156" stroke="#a8693f" stroke-width="1.2" opacity=".55"/>
+        <path d="M32 168 C 58 158, 86 158, 110 168" stroke="#7a4a2e" stroke-width="1.4" opacity=".55"/>
+        <path d="M30 182 C 54 172, 78 172, 100 180" stroke="#6a3f27" stroke-width="1.2" opacity=".5"/>
+        <path d="M60 140 C 84 134, 112 136, 136 142" stroke="#c48a5c" stroke-width=".7" opacity=".55"/>
+      </g>
+      <!-- Rauch -->
+      <g fill="none" stroke="#efe6de" stroke-linecap="round">
+        <path d="M152 210 C 166 204, 170 192, 162 182 C 154 172, 166 162, 160 152 C 156 144, 160 138, 156 134" stroke-width="8" opacity=".15" filter="url(#sehrweich)"/>
+        <path d="M152 210 C 164 204, 166 194, 160 184 C 154 174, 164 164, 158 154 C 154 146, 158 140, 154 135" stroke-width="2.2" opacity=".6" filter="url(#weich)"/>
+        <path d="M154 208 C 170 202, 176 190, 170 178 C 164 168, 176 160, 172 150 C 170 144, 176 138, 174 134" stroke-width="1.5" opacity=".5" filter="url(#weich)"/>
+        <path d="M150 212 C 160 206, 158 198, 152 192 C 146 186, 150 178, 146 170 C 143 164, 146 158, 144 152" stroke-width="1.1" opacity=".45" filter="url(#weich)"/>
+        <path d="M160 196 C 176 190, 184 178, 178 166 C 174 158, 184 150, 182 142" stroke-width="6" opacity=".1" filter="url(#sehrweich)"/>
+      </g>
     </g>
 
     <!-- weißes Dach -->
-    <polygon points="30,273 122,244 214,273 214,330 30,330" fill="url(#weissV)"/>
-    <polyline points="30,273 122,244 214,273" fill="none" stroke="#9e1216" stroke-width=".6" opacity=".35"/>
+    <polygon points="30,273 107,246 214,282 214,330 30,330" fill="url(#weissV)"/>
 
     <!-- Name: hell auf Rot, rot auf Weiß -->
-    <text x="38" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="url(#nameHell)" textLength="168" lengthAdjust="spacingAndGlyphs">Maldoro</text>
+    <text x="40" y="296" font-family="Georgia, 'Times New Roman', serif" font-size="66" fill="url(#nameHell)" textLength="140" lengthAdjust="spacingAndGlyphs">Maldoro</text>
     <g clip-path="url(#dach)">
-      <text x="38" y="300" font-family="Georgia, 'Times New Roman', serif" font-size="56" fill="url(#nameRot)" textLength="168" lengthAdjust="spacingAndGlyphs">Maldoro</text>
+      <text x="40" y="296" font-family="Georgia, 'Times New Roman', serif" font-size="66" fill="url(#nameRot)" textLength="140" lengthAdjust="spacingAndGlyphs">Maldoro</text>
     </g>
-    <text x="122" y="318" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="8.2" fill="#a9a9a9" letter-spacing="1.6">feinster Spielgeld-Tabak</text>
+    <text x="44" y="309" font-family="Arial, Helvetica, sans-serif" font-size="7.6" fill="#b5b5b5" letter-spacing="1.7" textLength="160" lengthAdjust="spacing">SELECTED PREMIUM TOBACCOS</text>
 
-    <!-- Licht -->
     <rect x="30" y="44" width="184" height="286" fill="url(#glanz)"/>
   </g>
-  <line x1="30.5" y1="44" x2="30.5" y2="330" stroke="#fff" stroke-width="1" opacity=".35"/>
-  <line x1="30" y1="44.4" x2="214" y2="44.4" stroke="#fff" stroke-width="1.1" opacity=".45"/>
+  <line x1="30.5" y1="44" x2="30.5" y2="330" stroke="#fff" stroke-width="1" opacity=".3"/>
+  <line x1="30" y1="44.4" x2="214" y2="44.4" stroke="#fff" stroke-width="1" opacity=".4"/>
 
   <!-- rechte Seite -->
   <g transform="translate(214,44) skewY(-29.74)">
     <rect x="0" y="0" width="42" height="286" fill="url(#rotS)"/>
-    <path d="M0 40 L14 40 L30 28 L42 28" fill="none" stroke="#6d0b0e" stroke-width="1" opacity=".55"/>
-    <path d="M0 41.2 L14.4 41.2 L30.4 29.2 L42 29.2" fill="none" stroke="#fff" stroke-width=".5" opacity=".18"/>
+    <path d="M0 40 L14 40 L30 28 L42 28" fill="none" stroke="#6d0b0e" stroke-width="1" opacity=".5"/>
     <rect x="0" y="0" width="42" height="3" fill="#fff" opacity=".12"/>
-    <rect x="0" y="160" width="42" height="126" fill="url(#weissS)"/>
+    <!-- geprägtes Wappen -->
+    <rect x="17" y="58" width="9" height="14" rx="2" fill="#a91318"/>
+    <rect x="17.6" y="58.6" width="7.8" height="12.8" rx="1.6" fill="none" stroke="#e5484d" stroke-width=".5"/>
     <!-- Strichcode -->
-    <rect x="28" y="56" width="11" height="80" fill="#f4f4f4"/>
+    <rect x="29" y="86" width="11" height="78" fill="#f5f5f5"/>
     <g fill="#1a1a1a">
-      <rect x="29.5" y="60" width="8" height="1.4"/><rect x="29.5" y="63" width="8" height=".7"/>
-      <rect x="29.5" y="65" width="8" height="2"/><rect x="29.5" y="68.6" width="8" height=".8"/>
-      <rect x="29.5" y="71" width="8" height="1.2"/><rect x="29.5" y="74" width="8" height="2.4"/>
-      <rect x="29.5" y="78" width="8" height=".7"/><rect x="29.5" y="80" width="8" height="1.5"/>
-      <rect x="29.5" y="83" width="8" height=".8"/><rect x="29.5" y="85.5" width="8" height="2"/>
-      <rect x="29.5" y="89" width="8" height="1"/><rect x="29.5" y="91.5" width="8" height="1.6"/>
-      <rect x="29.5" y="95" width="8" height=".7"/><rect x="29.5" y="97" width="8" height="2.2"/>
-      <rect x="29.5" y="101" width="8" height="1"/><rect x="29.5" y="103.5" width="8" height="1.4"/>
-      <rect x="29.5" y="106.5" width="8" height=".8"/><rect x="29.5" y="109" width="8" height="2"/>
-      <rect x="29.5" y="112.5" width="8" height="1.2"/><rect x="29.5" y="115.5" width="8" height=".7"/>
-      <rect x="29.5" y="117.5" width="8" height="2.4"/><rect x="29.5" y="121.5" width="8" height="1"/>
-      <rect x="29.5" y="124" width="8" height="1.6"/><rect x="29.5" y="127.5" width="8" height=".8"/>
-      <rect x="29.5" y="130" width="8" height="2"/>
+      <rect x="30.5" y="90" width="8" height="1.4"/><rect x="30.5" y="93" width="8" height=".7"/>
+      <rect x="30.5" y="95" width="8" height="2"/><rect x="30.5" y="98.6" width="8" height=".8"/>
+      <rect x="30.5" y="101" width="8" height="1.2"/><rect x="30.5" y="104" width="8" height="2.4"/>
+      <rect x="30.5" y="108" width="8" height=".7"/><rect x="30.5" y="110" width="8" height="1.5"/>
+      <rect x="30.5" y="113" width="8" height=".8"/><rect x="30.5" y="115.5" width="8" height="2"/>
+      <rect x="30.5" y="119" width="8" height="1"/><rect x="30.5" y="121.5" width="8" height="1.6"/>
+      <rect x="30.5" y="125" width="8" height=".7"/><rect x="30.5" y="127" width="8" height="2.2"/>
+      <rect x="30.5" y="131" width="8" height="1"/><rect x="30.5" y="133.5" width="8" height="1.4"/>
+      <rect x="30.5" y="136.5" width="8" height=".8"/><rect x="30.5" y="139" width="8" height="2"/>
+      <rect x="30.5" y="142.5" width="8" height="1.2"/><rect x="30.5" y="145.5" width="8" height=".7"/>
+      <rect x="30.5" y="147.5" width="8" height="2.4"/><rect x="30.5" y="151.5" width="8" height="1"/>
+      <rect x="30.5" y="154" width="8" height="1.6"/><rect x="30.5" y="157.5" width="8" height=".8"/>
     </g>
-    <text transform="translate(8 64) rotate(90)" font-family="Arial, Helvetica, sans-serif" font-size="4.6" fill="#ffd0d0" opacity=".9">
-      <tspan x="0" y="0">Nur Spielgeld.</tspan>
-      <tspan x="0" y="6">Bitte nur für Freunde.</tspan>
+    <text transform="translate(9 128) rotate(-90)" font-family="Arial, Helvetica, sans-serif" font-size="3.6" fill="#ffd0d0" opacity=".85">
+      <tspan x="0" y="0">Vertrieb:</tspan><tspan x="0" y="4.5">Der Laden</tspan><tspan x="0" y="9">nur Spielgeld</tspan>
     </text>
-    <text transform="translate(12 168) rotate(90)" font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" font-size="10" fill="#1a1a1a">
-      <tspan x="0" y="0" textLength="110" lengthAdjust="spacingAndGlyphs">Enthält 0 % echten Tabak,</tspan>
-      <tspan x="0" y="12" textLength="104" lengthAdjust="spacingAndGlyphs">dafür 100 % Spielgeld.</tspan>
+    <text transform="translate(9 162) rotate(-90)" font-family="Arial, Helvetica, sans-serif" font-size="3.6" fill="#ffd0d0" opacity=".85">
+      <tspan x="0" y="0">RAUCHEN: BITTE</tspan><tspan x="0" y="4.5">NUR ERWACHSENE</tspan>
     </text>
-    <rect x="0" y="0" width="42" height="286" fill="#000" opacity=".06"/>
+    <!-- weißes Feld mit Warntext -->
+    <rect x="0" y="168" width="42" height="118" fill="url(#weissS)"/>
+    <text transform="translate(2 281) rotate(-90)" font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" font-size="8.4" fill="#111">
+      <tspan x="0" y="8" textLength="104" lengthAdjust="spacingAndGlyphs">Tabakrauch enthält über 70</tspan>
+      <tspan x="0" y="17.4" textLength="100" lengthAdjust="spacingAndGlyphs">Stoffe, die erwiesenermaßen</tspan>
+      <tspan x="0" y="26.8" textLength="58" lengthAdjust="spacingAndGlyphs">krebserregend</tspan>
+      <tspan x="0" y="36.2" textLength="18" lengthAdjust="spacingAndGlyphs">sind.</tspan>
+    </text>
+    <rect x="0" y="0" width="42" height="286" fill="#000" opacity=".05"/>
   </g>
 </svg>

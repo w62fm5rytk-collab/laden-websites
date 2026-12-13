@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 14 256 336" width="384" height="504" role="img" aria-label="Zigarettenschachtel Maldoro">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 8 256 342" width="384" height="504" role="img" aria-label="Zigarettenschachtel Maldoro">
   <defs>
     <linearGradient id="rotV" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0" stop-color="#e2262b"/><stop offset=".55" stop-color="#d11d22"/><stop offset="1" stop-color="#b8161b"/>
@@ -44,40 +44,47 @@
   <!-- Schatten -->
   <ellipse cx="145" cy="334" rx="124" ry="10" fill="url(#schatten)"/>
 
-  <!-- Deckel oben -->
-  <polygon points="30,44 72,26 256,26 214,44" fill="url(#deckel)" stroke="#b3171c" stroke-width=".6" stroke-linejoin="round"/>
-  <polygon points="30,44 72,26 256,26 214,44" fill="url(#deckelLicht)"/>
-  <!-- leichte Prägung: Kante der Klappe oben -->
-  <polyline points="36,42.6 75,27.6 250,27.6" fill="none" stroke="#fff" stroke-width=".5" opacity=".25"/>
-  <polyline points="72,26 256,26" fill="none" stroke="#8f1115" stroke-width=".7" opacity=".5"/>
+  <!-- Deckel oben (Oberseite der Klappe) -->
+  <g transform="matrix(1,0,1.75,-1,30,44)">
+    <rect x="0" y="0" width="184" height="24" fill="url(#rotV)"/>
+    <polygon points="127,0 184,0 184,24 20,24" fill="url(#weissV)"/>
+    <clipPath id="deckelWeiss"><polygon points="127,0 184,0 184,24 20,24"/></clipPath>
+    <clipPath id="deckelGanz"><rect x="0" y="0" width="184" height="24"/></clipPath>
+    <!-- Schriftzug auf dem Kopf -->
+    <g clip-path="url(#deckelGanz)"><g transform="matrix(-1,0,0,1,184,0)">
+      <text x="12" y="-4" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#ffd9d9" opacity=".35" textLength="160" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
+    </g></g>
+    <g clip-path="url(#deckelWeiss)">
+      <g transform="matrix(-1,0,0,1,184,0)">
+        <text x="12" y="-4" font-family="Georgia, 'Times New Roman', serif" font-size="24" fill="#e2262b" opacity=".55" textLength="160" lengthAdjust="spacingAndGlyphs" transform="scale(1,-1)">Maldoro</text>
+      </g>
+    </g>
+    <rect x="0" y="0" width="184" height="24" fill="url(#deckelLicht)"/>
+  </g>
+  <polygon points="30,44 72,20 256,20 214,44" fill="none" stroke="#000" stroke-opacity=".12" stroke-width=".6" stroke-linejoin="round"/>
 
   <!-- Vorderseite -->
   <g clip-path="url(#front)">
     <rect x="30" y="44" width="184" height="286" fill="url(#rotV)"/>
-    <!-- Deckel vorne: Licht und schwacher umgedrehter Schriftzug -->
-    <rect x="30" y="44" width="184" height="40" fill="url(#lidFront)"/>
-    <text transform="translate(206 52) rotate(180)" font-family="Georgia, 'Times New Roman', serif" font-size="30" fill="#000" opacity=".045" textLength="168" lengthAdjust="spacingAndGlyphs">Maldoro</text>
-    <line x1="30" y1="84" x2="214" y2="84" stroke="#7d0f12" stroke-width="1" opacity=".55"/>
-    <line x1="30" y1="85.2" x2="214" y2="85.2" stroke="#fff" stroke-width=".6" opacity=".25"/>
 
     <!-- Warnhinweis -->
-    <rect x="30" y="88" width="184" height="148" fill="#0d0d0d"/>
+    <rect x="30" y="52" width="184" height="184" fill="#0d0d0d"/>
     <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#fff" font-size="20">
-      <tspan x="38" y="112" textLength="150" lengthAdjust="spacingAndGlyphs">Spielen erhöht das</tspan>
-      <tspan x="38" y="135" textLength="168" lengthAdjust="spacingAndGlyphs">Risiko, Spaß zu haben</tspan>
+      <tspan x="38" y="80" textLength="150" lengthAdjust="spacingAndGlyphs">Spielen erhöht das</tspan>
+      <tspan x="38" y="103" textLength="168" lengthAdjust="spacingAndGlyphs">Risiko, Spaß zu haben</tspan>
     </text>
-    <rect x="34" y="144" width="176" height="21" fill="#f7d417"/>
+    <rect x="34" y="112" width="176" height="21" fill="#f7d417"/>
     <text font-family="'Arial Narrow', Arial, Helvetica, sans-serif" font-weight="700" fill="#111" font-size="7.4">
-      <tspan x="37" y="152.5" textLength="120" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Der Laden hilft:</tspan>
-      <tspan x="37" y="161.5" textLength="168" lengthAdjust="spacingAndGlyphs">Ab 10 Stück wird’s billiger (kostenfrei), nur mit Spielgeld</tspan>
+      <tspan x="37" y="120.5" textLength="120" lengthAdjust="spacingAndGlyphs">Wollen Sie aufhören? Der Laden hilft:</tspan>
+      <tspan x="37" y="129.5" textLength="168" lengthAdjust="spacingAndGlyphs">Ab 10 Stück wird’s billiger (kostenfrei), nur mit Spielgeld</tspan>
     </text>
     <!-- Rauch -->
     <g fill="none" stroke="#e8e2dc" stroke-linecap="round">
-      <path d="M126 236 C 118 222, 140 214, 130 200 C 122 189, 146 184, 140 174" stroke-width="9" opacity=".12" filter="url(#sehrweich)"/>
-      <path d="M128 236 C 122 224, 138 216, 132 204 C 126 193, 148 188, 150 178 C 152 170, 166 172, 172 176" stroke-width="2.6" opacity=".45" filter="url(#weich)"/>
-      <path d="M132 236 C 136 226, 124 218, 136 210 C 148 202, 138 194, 154 190 C 166 187, 170 194, 184 188" stroke-width="1.6" opacity=".5" filter="url(#weich)"/>
-      <path d="M124 236 C 114 226, 120 214, 110 206 C 100 198, 108 188, 98 184" stroke-width="2.2" opacity=".3" filter="url(#weich)"/>
-      <path d="M150 210 C 160 204, 168 210, 178 200 C 186 192, 196 196, 204 190" stroke-width="5" opacity=".1" filter="url(#sehrweich)"/>
+      <path d="M126 236 C 116 216, 142 202, 130 184 C 120 168, 148 160, 140 146" stroke-width="9" opacity=".12" filter="url(#sehrweich)"/>
+      <path d="M128 236 C 120 220, 140 208, 132 192 C 124 176, 150 170, 152 158 C 154 148, 170 150, 178 156" stroke-width="2.6" opacity=".45" filter="url(#weich)"/>
+      <path d="M132 236 C 138 222, 122 210, 136 198 C 150 186, 138 176, 156 170 C 170 166, 174 176, 190 168" stroke-width="1.6" opacity=".5" filter="url(#weich)"/>
+      <path d="M124 236 C 112 222, 120 204, 108 192 C 96 180, 106 166, 94 160" stroke-width="2.2" opacity=".3" filter="url(#weich)"/>
+      <path d="M150 196 C 162 188, 170 196, 180 184 C 188 174, 198 180, 206 172" stroke-width="5" opacity=".1" filter="url(#sehrweich)"/>
     </g>
 
     <!-- weißes Dach -->
@@ -98,7 +105,7 @@
   <line x1="30" y1="44.4" x2="214" y2="44.4" stroke="#fff" stroke-width="1.1" opacity=".45"/>
 
   <!-- rechte Seite -->
-  <g transform="translate(214,44) skewY(-23.2)">
+  <g transform="translate(214,44) skewY(-29.74)">
     <rect x="0" y="0" width="42" height="286" fill="url(#rotS)"/>
     <path d="M0 40 L14 40 L30 28 L42 28" fill="none" stroke="#6d0b0e" stroke-width="1" opacity=".55"/>
     <path d="M0 41.2 L14.4 41.2 L30.4 29.2 L42 29.2" fill="none" stroke="#fff" stroke-width=".5" opacity=".18"/>

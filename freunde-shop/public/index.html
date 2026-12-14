@@ -84,8 +84,12 @@
     <div class="summe"><span>Zusammen</span><span id="korb-summe2"></span></div>
     <div class="summe spar" id="korb-spar" hidden><span>Du sparst</span><span id="korb-spar-wert"></span></div>
     <div class="field">
+      <label for="korb-tag">Wann brauchst du es?</label>
+      <input id="korb-tag" type="date" required>
+    </div>
+    <div class="field">
       <label for="korb-notiz">Nachricht an den Laden <span class="hint">(freiwillig)</span></label>
-      <textarea id="korb-notiz" maxlength="1000" placeholder="z. B. Bitte bis Samstag!"></textarea>
+      <textarea id="korb-notiz" maxlength="1000" placeholder="z. B. Am besten nach 18 Uhr"></textarea>
     </div>
     <button class="btn" id="korb-senden" style="width:100%">Bestellung abschicken</button>
     <p id="korb-fehler" class="fehler" role="alert"></p>

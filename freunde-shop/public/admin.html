@@ -49,9 +49,16 @@
 
   <main class="wrap">
     <section id="tab-bestellungen">
-      <div class="filter" role="group" aria-label="Filter">
-        <button class="tab" data-filter="aktiv" aria-selected="true">Offen &amp; in Arbeit</button>
-        <button class="tab" data-filter="alle" aria-selected="false">Alle</button>
+      <div class="filter-reihe">
+        <div class="filter" role="group" aria-label="Filter">
+          <button class="tab" data-filter="aktiv" aria-selected="true">Offen &amp; in Arbeit</button>
+          <button class="tab" data-filter="alle" aria-selected="false">Alle</button>
+        </div>
+        <div class="filter" role="group" aria-label="Sortierung">
+          <span class="hint">Sortieren:</span>
+          <button class="tab" data-sort="dringend" aria-selected="true">Dringendste zuerst</button>
+          <button class="tab" data-sort="neu" aria-selected="false">Neueste zuerst</button>
+        </div>
       </div>
       <div class="split" id="best-split">
         <div class="liste" id="best-liste"></div>

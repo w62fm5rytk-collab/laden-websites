@@ -69,7 +69,10 @@ service cloud.firestore {
 
       allow create: if isMember()
         && request.resource.data.keys().hasOnly(['uid', 'name', 'ort', 'positionen', 'summe', 'notiz', 'status',
-             'erstellt', 'letzteNachricht', 'ungelesenAdmin', 'ungelesenKunde'])
+             'erstellt', 'letzteNachricht', 'ungelesenAdmin', 'ungelesenKunde', 'bisDatum'])
+        && (!('bisDatum' in request.resource.data)
+            || (request.resource.data.bisDatum is string
+                && request.resource.data.bisDatum.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$')))
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.name == get(memberPath()).data.name
         && request.resource.data.ort == get(memberPath()).data.ort

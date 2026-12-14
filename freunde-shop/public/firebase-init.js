@@ -81,6 +81,31 @@ export function datum(ts) {
   return `${d.toLocaleDateString("de-DE", { day: "numeric", month: "short" })}, ${zeit}`;
 }
 
+// Wunschtag "2026-12-19" -> { text: "Sa., 19. Dez.", rel: "in 5 Tagen", tage: 5 }
+export function wunschtag(iso) {
+  if (!iso) return null;
+  const [j, m, t] = iso.split("-").map(Number);
+  const d = new Date(j, m - 1, t);
+  const heute = new Date(); heute.setHours(0, 0, 0, 0);
+  const tage = Math.round((d - heute) / 86400000);
+  const text = d.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short" });
+  const rel = tage < 0 ? (tage === -1 ? "seit gestern überfällig" : `seit ${-tage} Tagen überfällig`)
+    : tage === 0 ? "heute" : tage === 1 ? "morgen" : `in ${tage} Tagen`;
+  return { text, rel, tage };
+}
+
+export function heuteIso(plusTage = 0) {
+  const d = new Date(); d.setDate(d.getDate() + plusTage);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+export function wunschtagPill(iso) {
+  const w = wunschtag(iso);
+  if (!w) return null;
+  const stufe = w.tage < 0 ? "ueber" : w.tage <= 1 ? "eilig" : w.tage <= 3 ? "bald" : "ruhig";
+  return el("span", { class: `pill tag-${stufe}`, title: w.text, text: `📅 ${w.text} · ${w.rel}` });
+}
+
 export const STATUS = {
   "offen": "Neu",
   "in-arbeit": "In Arbeit",

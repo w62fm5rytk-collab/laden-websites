@@ -1,4 +1,4 @@
-import { auth, db, SHOP, el, preis, euro, ersparnis, datum, statusPill, STATUS, zuwenig, zeichneChat } from "./firebase-init.js";
+import { auth, db, SHOP, el, preis, euro, ersparnis, datum, wunschtagPill, statusPill, STATUS, zuwenig, zeichneChat } from "./firebase-init.js";
 import { GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {
   doc, getDoc, setDoc, updateDoc, deleteDoc, addDoc, collection, query, orderBy, onSnapshot, serverTimestamp, writeBatch, getDocs,
@@ -17,6 +17,7 @@ let bestellungen = [];
 let produkte = [];
 let mitglieder = [];
 let filter = "aktiv";
+let sortierung = localStorage.getItem("chef-sortierung") || "dringend";
 let offen = null;        // offene Bestellung
 let bearbeite = null;    // Produkt-ID im Formular
 
@@ -93,6 +94,15 @@ document.querySelectorAll("nav .tab").forEach((t) => t.addEventListener("click",
   document.querySelectorAll("nav .tab").forEach((x) => x.setAttribute("aria-selected", x === t));
   for (const name of ["bestellungen", "produkte", "freunde"]) $("tab-" + name).hidden = name !== t.dataset.tab;
 }));
+document.querySelectorAll("[data-sort]").forEach((t) => {
+  t.setAttribute("aria-selected", t.dataset.sort === sortierung);
+  t.addEventListener("click", () => {
+    sortierung = t.dataset.sort;
+    localStorage.setItem("chef-sortierung", sortierung);
+    document.querySelectorAll("[data-sort]").forEach((x) => x.setAttribute("aria-selected", x === t));
+    zeichneBestellungen();
+  });
+});
 document.querySelectorAll("[data-filter]").forEach((t) => t.addEventListener("click", () => {
   filter = t.dataset.filter;
   document.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-selected", x === t));
@@ -107,6 +117,14 @@ function zeichneBestellungen() {
   document.title = ungelesen ? `(${ungelesen}) ${TITEL}` : TITEL;
 
   const sichtbar = bestellungen.filter((b) => filter === "alle" || b.status === "offen" || b.status === "in-arbeit" || b.ungelesenAdmin);
+  if (sortierung === "dringend") {
+    // Erledigte nach unten, dann nach Wunschtag (ohne Tag ganz unten), dann älteste zuerst
+    const fertig = (b) => (b.status === "fertig" || b.status === "abgelehnt" ? 1 : 0);
+    const ms = (b) => b.erstellt?.toMillis?.() ?? 0;
+    sichtbar.sort((a, b) => fertig(a) - fertig(b)
+      || (a.bisDatum || "9999").localeCompare(b.bisDatum || "9999")
+      || ms(a) - ms(b));
+  }
   const liste = $("best-liste");
   liste.replaceChildren();
   if (!sichtbar.length) {
@@ -119,7 +137,8 @@ function zeichneBestellungen() {
         el("b", {}, b.ungelesenAdmin ? el("span", { class: "punkt", title: "Neu" }) : null, b.name, b.ort ? el("span", { class: "hint", text: ` · ${b.ort}` }) : null),
         statusPill(b.status)),
       el("div", { class: "best-was", text: b.positionen.map((p) => `${p.menge}× ${p.name}`).join(", ") }),
-      el("div", { class: "best-was", text: `${datum(b.erstellt)} · ${preis(b.summe)}` })));
+      el("div", { class: "best-was", text: `bestellt ${datum(b.erstellt)} · ${preis(b.summe)}` }),
+      b.bisDatum ? el("div", {}, wunschtagPill(b.bisDatum)) : null));
   }
   if (offen) {
     if (bestellungen.find((b) => b.id === offen)) zeichneKopf();
@@ -160,6 +179,7 @@ function zeichneKopf() {
   kopf.replaceChildren(
     el("button", { class: "btn btn-ghost btn-small zurueck", onclick: schliesse }, "← Alle Bestellungen"),
     el("div", { class: "best-kopf" }, el("h3", { text: `${b.name}${b.ort ? " aus " + b.ort : ""} · ${datum(b.erstellt)}` }), status),
+    b.bisDatum ? el("div", {}, "Gebraucht: ", wunschtagPill(b.bisDatum)) : null,
     el("ul", { class: "zeilen" }, b.positionen.map((p) => el("li", {},
       el("span", {}, `${p.menge} × ${p.emoji} ${p.name}`), el("span", { text: preis(p.menge * p.preis) })))),
     el("div", { class: "summe", style: "margin:0;font-size:16px" }, el("span", { text: "Zusammen" }), el("span", { text: preis(b.summe) })),

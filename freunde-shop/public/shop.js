@@ -1,4 +1,4 @@
-import { auth, db, SHOP, el, preis, stueckpreis, euro, ersparnis, datum, statusPill, zuwenig, zeichneChat } from "./firebase-init.js";
+import { auth, db, SHOP, el, preis, stueckpreis, euro, ersparnis, datum, wunschtagPill, heuteIso, statusPill, zuwenig, zeichneChat } from "./firebase-init.js";
 import { signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
 import {
   doc, getDoc, setDoc, updateDoc, addDoc, collection, query, where, orderBy, onSnapshot, serverTimestamp,
@@ -218,6 +218,8 @@ function zeichneKorb() {
 
 $("korb-oeffnen").addEventListener("click", () => {
   $("korb-fehler").textContent = "";
+  $("korb-tag").min = heuteIso();
+  if (!$("korb-tag").value || $("korb-tag").value < heuteIso()) $("korb-tag").value = heuteIso(1);
   $("korb-dialog").showModal();
 });
 $("korb-zu").addEventListener("click", () => $("korb-dialog").close());
@@ -225,6 +227,9 @@ $("korb-zu").addEventListener("click", () => $("korb-dialog").close());
 $("korb-senden").addEventListener("click", async () => {
   const zeilen = korbZeilen();
   if (!zeilen.length) return;
+  const tag = $("korb-tag").value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(tag)) { $("korb-fehler").textContent = "Bitte wähl aus, wann du es brauchst."; return; }
+  if (tag < heuteIso()) { $("korb-fehler").textContent = "Der Tag liegt in der Vergangenheit."; return; }
   const knopf = $("korb-senden");
   knopf.disabled = true;
   try {
@@ -235,6 +240,7 @@ $("korb-senden").addEventListener("click", async () => {
       positionen: zeilen.map((z) => ({ id: z.p.id, name: z.p.name, emoji: z.p.emoji || "🎁", preis: z.stueck, normalpreis: z.p.normalpreis || 0, menge: z.menge })),
       summe: zeilen.reduce((s, z) => s + z.menge * z.stueck, 0),
       notiz: $("korb-notiz").value.trim(),
+      bisDatum: tag,
       status: "offen",
       erstellt: serverTimestamp(),
       letzteNachricht: serverTimestamp(),
@@ -288,6 +294,7 @@ function zeichneBestellungen() {
         el("b", {}, b.ungelesenKunde ? el("span", { class: "punkt", title: "Neue Nachricht" }) : null, datum(b.erstellt)),
         statusPill(b.status)),
       el("div", { class: "best-was", text: b.positionen.map((p) => `${p.menge}× ${p.name}`).join(", ") }),
+      b.bisDatum ? el("div", {}, wunschtagPill(b.bisDatum)) : null,
       ersparnis(b.positionen) > 0 ? el("div", { class: "spar", text: `${euro(ersparnis(b.positionen))} gespart` }) : null));
   }
   if (offeneBestellung) zeichneDetailKopf();
@@ -346,6 +353,7 @@ function zeichneDetailKopf() {
   kopf.replaceChildren(
     el("button", { class: "btn btn-ghost btn-small zurueck", onclick: () => { offeneBestellung = null; $("meine-split").classList.remove("offen-detail"); zeichneBestellungen(); } }, "← Alle Bestellungen"),
     el("div", { class: "best-kopf" }, el("h3", { text: `Bestellung vom ${datum(b.erstellt)}` }), statusPill(b.status)),
+    b.bisDatum ? el("div", {}, "Gebraucht: ", wunschtagPill(b.bisDatum)) : null,
     el("ul", { class: "zeilen" }, b.positionen.map((p) => el("li", {},
       el("span", {}, `${p.menge} × ${p.emoji} ${p.name}`), el("span", { text: preis(p.menge * p.preis) })))),
     el("div", { class: "summe", style: "margin:0;font-size:16px" }, el("span", { text: "Zusammen" }), el("span", { text: preis(b.summe) })),

@@ -191,6 +191,11 @@ dialog::backdrop { background: #0007; }
 .pill-offen { background: var(--new-soft); color: var(--new); }
 .pill-in-arbeit { background: var(--warn-soft); color: var(--warn); }
 .pill-fertig { background: var(--ok-soft); color: var(--ok); }
+.tag-ueber { background: var(--bad); color: #fff; }
+.tag-eilig { background: var(--bad-soft); color: var(--bad); }
+.tag-bald { background: var(--warn-soft); color: var(--warn); }
+.tag-ruhig { background: var(--bg); color: var(--mut); border: 1px solid var(--line); }
+input[type=date] { width: 100%; padding: 12px 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--bg); min-height: 48px; }
 .pill-abgelehnt { background: var(--bad-soft); color: var(--bad); }
 
 .detail { background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); display: flex; flex-direction: column; position: sticky; top: 84px; max-height: calc(100dvh - 110px); }
@@ -226,7 +231,8 @@ dialog::backdrop { background: #0007; }
   white-space: nowrap; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis;
   box-shadow: 0 10px 30px #0004;
 }
-.filter { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+.filter { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; align-items: center; }
+.filter-reihe { display: flex; justify-content: space-between; gap: 0 18px; flex-wrap: wrap; }
 
 @media (max-width: 760px) {
   .split { grid-template-columns: 1fr; }
